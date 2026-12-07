@@ -1,0 +1,52 @@
+========== CAPTURE NODE INVENTORY ==========
+========== CAPTURE APPLICATION INVENTORY ==========
+========== CAPTURE CONTROL PLANE ==========
+========== CAPTURE LIVE NODE METRICS ==========
+========== CAPTURE STORAGE ==========
+========== CAPTURE NETWORK POLICIES ==========
+========== CAPTURE RESOURCE QUOTA ==========
+========== CAPTURE BACKUP JOBS ==========
+========== CAPTURE SNAPSHOT STATISTICS ==========
+========== CAPTURE VALIDATION RESULTS ==========
+========== CAPTURE FINAL HEALTH ==========
+========== CAPTURE HOST RESOURCES ==========
+========== CAPTURE GRAPHICS DEPENDENCIES ==========
+========== VERIFY STRUCTURED DATA ==========
+PASS: backup-jobs.json
+PASS: challenge-snapshot.json
+PASS: control-plane.json
+PASS: network-policies.json
+PASS: nodes.json
+PASS: ops-debug-pods.json
+PASS: original-snapshot.json
+PASS: payments-pods.json
+PASS: quota.json
+PASS: storage.json
+PASS: Three nodes Ready
+PASS: Four control-plane components Ready
+PASS: Thirteen application pods Ready
+PASS: Structured portfolio data validated
+========== ANALYTICS INVENTORY ==========
+total 72K
+-rw-rw-r-- 1 ubuntu docker 1.6K Dec  7 17:44 api-health.txt
+-rw-rw-r-- 1 ubuntu docker  289 Dec  7 17:44 backup-jobs.json
+-rw-rw-r-- 1 ubuntu docker   72 Dec  7 17:44 challenge-snapshot.json
+-rw-rw-r-- 1 ubuntu docker  398 Dec  7 17:44 control-plane.json
+-rw-rw-r-- 1 ubuntu docker   86 Dec  7 17:44 etcd-health.txt
+-rw-rw-r-- 1 ubuntu docker  125 Dec  7 17:44 host-disk.txt
+-rw-rw-r-- 1 ubuntu docker  207 Dec  7 17:44 host-memory.txt
+-rw-rw-r-- 1 ubuntu docker  879 Dec  7 17:44 network-policies.json
+-rw-rw-r-- 1 ubuntu docker  268 Dec  7 17:44 node-metrics.txt
+-rw-rw-r-- 1 ubuntu docker  650 Dec  7 17:44 nodes.json
+-rw-rw-r-- 1 ubuntu docker  285 Dec  7 17:44 ops-debug-metrics.txt
+-rw-rw-r-- 1 ubuntu docker  631 Dec  7 17:44 ops-debug-pods.json
+-rw-rw-r-- 1 ubuntu docker   72 Dec  7 17:44 original-snapshot.json
+-rw-rw-r-- 1 ubuntu docker  580 Dec  7 17:44 payments-metrics.txt
+-rw-rw-r-- 1 ubuntu docker 1.4K Dec  7 17:44 payments-pods.json
+-rw-rw-r-- 1 ubuntu docker  428 Dec  7 17:44 quota.json
+-rw-rw-r-- 1 ubuntu docker  243 Dec  7 17:44 storage.json
+-rw-rw-r-- 1 ubuntu docker 1.3K Dec  7 17:44 validation.txt
+==============================================
+ PORTFOLIO ENGINEERING DATA COLLECTION COMPLETE
+ READY TO GENERATE 30 GRAPHICS
+==============================================

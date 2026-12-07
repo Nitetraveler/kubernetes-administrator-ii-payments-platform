@@ -1,0 +1,14 @@
+[
+  {
+    "name": "etcd-backup-29944420",
+    "succeeded": 1,
+    "started": "2026-12-07T17:40:00Z",
+    "completed": "2026-12-07T17:40:03Z"
+  },
+  {
+    "name": "etcd-backup-manual",
+    "succeeded": 1,
+    "started": "2026-12-07T17:36:04Z",
+    "completed": "2026-12-07T17:36:07Z"
+  }
+]

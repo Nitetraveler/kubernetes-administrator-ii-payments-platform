@@ -1,0 +1,18 @@
+========== CREATE DEFAULT-DENY POLICY ==========
+networkpolicy.networking.k8s.io/default-deny-all created
+========== ALLOW POLICY PROPAGATION ==========
+========== VERIFY FRONTEND EXEC ACCESS ==========
+EXEC_OK
+========== TEST DEFAULT-DENY DNS ==========
+;; connection timed out; no servers could be reached
+
+command terminated with exit code 1
+DNS exit code: 1
+PASS: Default-deny DNS isolation verified
+========== VERIFY POLICY INVENTORY ==========
+NAME               POD-SELECTOR   AGE
+default-deny-all   <none>         13s
+==============================================
+ PASS: DEFAULT-DENY POLICY ENFORCED
+ READY FOR SELECTIVE NETWORK ACCESS
+==============================================

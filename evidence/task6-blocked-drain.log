@@ -1,0 +1,96 @@
+node/ops-worker cordoned
+Warning: ignoring DaemonSet-managed Pods: kube-system/kindnet-cnn6c, kube-system/kube-proxy-d7d4l
+evicting pod payments/probe-75cd7df877-h9g87
+evicting pod payments/frontend-c86f9798-m54kq
+evicting pod payments/api-596fdbd79d-5j6nd
+evicting pod payments/api-596fdbd79d-dwkrf
+evicting pod payments/api-596fdbd79d-r8lj9
+evicting pod payments/ledger-0
+evicting pod payments/intruder-6647469567-h4vtj
+evicting pod payments/ledger-1
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/api-596fdbd79d-r8lj9 evicted
+evicting pod payments/api-596fdbd79d-5j6nd
+evicting pod payments/api-596fdbd79d-dwkrf
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-5j6nd
+evicting pod payments/api-596fdbd79d-dwkrf
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-5j6nd
+evicting pod payments/api-596fdbd79d-dwkrf
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-5j6nd
+evicting pod payments/api-596fdbd79d-dwkrf
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-dwkrf
+evicting pod payments/api-596fdbd79d-5j6nd
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-5j6nd
+evicting pod payments/api-596fdbd79d-dwkrf
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/frontend-c86f9798-m54kq evicted
+pod/ledger-1 evicted
+pod/intruder-6647469567-h4vtj evicted
+pod/ledger-0 evicted
+pod/probe-75cd7df877-h9g87 evicted
+evicting pod payments/api-596fdbd79d-5j6nd
+evicting pod payments/api-596fdbd79d-dwkrf
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-dwkrf
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-5j6nd
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-dwkrf
+evicting pod payments/api-596fdbd79d-5j6nd
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-dwkrf
+evicting pod payments/api-596fdbd79d-5j6nd
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-dwkrf
+evicting pod payments/api-596fdbd79d-5j6nd
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-dwkrf
+evicting pod payments/api-596fdbd79d-5j6nd
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-dwkrf
+evicting pod payments/api-596fdbd79d-5j6nd
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-dwkrf
+evicting pod payments/api-596fdbd79d-5j6nd
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-dwkrf
+evicting pod payments/api-596fdbd79d-5j6nd
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-dwkrf
+evicting pod payments/api-596fdbd79d-5j6nd
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-dwkrf
+evicting pod payments/api-596fdbd79d-5j6nd
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-5j6nd
+evicting pod payments/api-596fdbd79d-dwkrf
+There are pending pods in node "ops-worker" when an error occurred: [error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments": global timeout reached: 1m30s, error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments": global timeout reached: 1m30s]
+pod/api-596fdbd79d-5j6nd
+pod/api-596fdbd79d-dwkrf
+error: unable to drain node "ops-worker" due to error: [error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments": global timeout reached: 1m30s, error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments": global timeout reached: 1m30s], continuing command...
+There are pending nodes to be drained:
+ ops-worker
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments": global timeout reached: 1m30s
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments": global timeout reached: 1m30s

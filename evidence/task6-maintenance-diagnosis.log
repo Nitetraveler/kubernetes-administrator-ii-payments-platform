@@ -1,0 +1,179 @@
+========== CREATE POD DISRUPTION BUDGET ==========
+poddisruptionbudget.policy/api-pdb created
+========== VERIFY INITIAL PDB ==========
+NAME      MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+api-pdb   2               N/A               1                     0s
+NAME                        READY   STATUS    RESTARTS   AGE     IP            NODE          NOMINATED NODE   READINESS GATES
+api-596fdbd79d-5j6nd        1/1     Running   0          7m36s   10.244.1.4    ops-worker    <none>           <none>
+api-596fdbd79d-dwkrf        1/1     Running   0          7m36s   10.244.1.5    ops-worker    <none>           <none>
+api-596fdbd79d-r8lj9        1/1     Running   0          7m36s   10.244.1.6    ops-worker    <none>           <none>
+cache-7554bf7578-nklzb      1/1     Running   0          7m31s   10.244.2.2    ops-worker2   <none>           <none>
+frontend-c86f9798-m54kq     1/1     Running   0          2m19s   10.244.1.29   ops-worker    <none>           <none>
+intruder-6647469567-h4vtj   1/1     Running   0          2m19s   10.244.1.30   ops-worker    <none>           <none>
+ledger-0                    1/1     Running   0          4m46s   10.244.1.26   ops-worker    <none>           <none>
+ledger-1                    1/1     Running   0          5m23s   10.244.1.25   ops-worker    <none>           <none>
+probe-75cd7df877-h9g87      1/1     Running   0          2m19s   10.244.1.31   ops-worker    <none>           <none>
+========== ATTEMPT PROTECTED NODE DRAIN ==========
+node/ops-worker cordoned
+Warning: ignoring DaemonSet-managed Pods: kube-system/kindnet-cnn6c, kube-system/kube-proxy-d7d4l
+evicting pod payments/probe-75cd7df877-h9g87
+evicting pod payments/frontend-c86f9798-m54kq
+evicting pod payments/api-596fdbd79d-5j6nd
+evicting pod payments/api-596fdbd79d-dwkrf
+evicting pod payments/api-596fdbd79d-r8lj9
+evicting pod payments/ledger-0
+evicting pod payments/intruder-6647469567-h4vtj
+evicting pod payments/ledger-1
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/api-596fdbd79d-r8lj9 evicted
+evicting pod payments/api-596fdbd79d-5j6nd
+evicting pod payments/api-596fdbd79d-dwkrf
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-5j6nd
+evicting pod payments/api-596fdbd79d-dwkrf
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-5j6nd
+evicting pod payments/api-596fdbd79d-dwkrf
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-5j6nd
+evicting pod payments/api-596fdbd79d-dwkrf
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-dwkrf
+evicting pod payments/api-596fdbd79d-5j6nd
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-5j6nd
+evicting pod payments/api-596fdbd79d-dwkrf
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/frontend-c86f9798-m54kq evicted
+pod/ledger-1 evicted
+pod/intruder-6647469567-h4vtj evicted
+pod/ledger-0 evicted
+pod/probe-75cd7df877-h9g87 evicted
+evicting pod payments/api-596fdbd79d-5j6nd
+evicting pod payments/api-596fdbd79d-dwkrf
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-dwkrf
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-5j6nd
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-dwkrf
+evicting pod payments/api-596fdbd79d-5j6nd
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-dwkrf
+evicting pod payments/api-596fdbd79d-5j6nd
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-dwkrf
+evicting pod payments/api-596fdbd79d-5j6nd
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-dwkrf
+evicting pod payments/api-596fdbd79d-5j6nd
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-dwkrf
+evicting pod payments/api-596fdbd79d-5j6nd
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-dwkrf
+evicting pod payments/api-596fdbd79d-5j6nd
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-dwkrf
+evicting pod payments/api-596fdbd79d-5j6nd
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-dwkrf
+evicting pod payments/api-596fdbd79d-5j6nd
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-dwkrf
+evicting pod payments/api-596fdbd79d-5j6nd
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod payments/api-596fdbd79d-5j6nd
+evicting pod payments/api-596fdbd79d-dwkrf
+There are pending pods in node "ops-worker" when an error occurred: [error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments": global timeout reached: 1m30s, error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments": global timeout reached: 1m30s]
+pod/api-596fdbd79d-5j6nd
+pod/api-596fdbd79d-dwkrf
+error: unable to drain node "ops-worker" due to error: [error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments": global timeout reached: 1m30s, error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments": global timeout reached: 1m30s], continuing command...
+There are pending nodes to be drained:
+ ops-worker
+error when evicting pods/"api-596fdbd79d-5j6nd" -n "payments": global timeout reached: 1m30s
+error when evicting pods/"api-596fdbd79d-dwkrf" -n "payments": global timeout reached: 1m30s
+Drain exit code: 1
+PASS: PDB prevented unsafe eviction
+========== DIAGNOSE SCHEDULING DEADLOCK ==========
+NAME                STATUS                     ROLES           AGE   VERSION
+ops-control-plane   Ready                      control-plane   19m   v1.31.0
+ops-worker          Ready,SchedulingDisabled   <none>          19m   v1.31.0
+ops-worker2         Ready                      <none>          19m   v1.31.0
+NAME      MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+api-pdb   2               N/A               0                     91s
+NAME                        READY   STATUS    RESTARTS   AGE   IP       NODE     NOMINATED NODE   READINESS GATES
+api-596fdbd79d-99twp        0/1     Pending   0          91s   <none>   <none>   <none>           <none>
+frontend-c86f9798-nh7w2     0/1     Pending   0          91s   <none>   <none>   <none>           <none>
+intruder-6647469567-j7v4d   0/1     Pending   0          91s   <none>   <none>   <none>           <none>
+ledger-0                    0/1     Pending   0          60s   <none>   <none>   <none>           <none>
+probe-75cd7df877-mpkmc      0/1     Pending   0          91s   <none>   <none>   <none>           <none>
+Healthy API replicas: 2
+Name:             api-596fdbd79d-99twp
+Namespace:        payments
+Priority:         0
+Service Account:  default
+Node:             <none>
+Labels:           app=api
+                  pod-template-hash=596fdbd79d
+Annotations:      kubernetes.io/limit-ranger: LimitRanger plugin set: cpu, memory request for container web; cpu, memory limit for container web
+Status:           Pending
+IP:               
+IPs:              <none>
+Controlled By:    ReplicaSet/api-596fdbd79d
+Containers:
+  web:
+    Image:      nginx:1.27-alpine
+    Port:       80/TCP
+    Host Port:  0/TCP
+    Limits:
+      cpu:     200m
+      memory:  128Mi
+    Requests:
+      cpu:        100m
+      memory:     64Mi
+    Environment:  <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-k9hrs (ro)
+Conditions:
+  Type           Status
+  PodScheduled   False 
+Volumes:
+  kube-api-access-k9hrs:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    ConfigMapOptional:       <nil>
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason            Age   From               Message
+  ----     ------            ----  ----               -------
+  Warning  FailedScheduling  91s   default-scheduler  0/3 nodes are available: 1 node(s) had untolerated taint {dedicated: data}, 1 node(s) had untolerated taint {node-role.kubernetes.io/control-plane: }, 1 node(s) were unschedulable. preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.
+========== VERIFY SCHEDULING FAILURE ==========
+==============================================
+ PASS: PROTECTED DRAIN FAILURE REPRODUCED
+ PASS: TWO API REPLICAS PROTECTED
+ PASS: SCHEDULING DEADLOCK IDENTIFIED
+ READY FOR CONTROLLED MAINTENANCE RECOVERY
+==============================================

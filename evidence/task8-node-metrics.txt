@@ -1,0 +1,4 @@
+NAME                CPU(cores)   CPU%   MEMORY(bytes)   MEMORY%   
+ops-control-plane   92m          4%     891Mi           23%       
+ops-worker          346m         17%    342Mi           8%        
+ops-worker2         20m          1%     232Mi           6%        

@@ -1,0 +1,107 @@
+========== ALLOW DNS EGRESS ==========
+========== CREATE API ACCESS POLICIES ==========
+========== COMPLETE CACHE POLICY EXERCISE ==========
+networkpolicy.networking.k8s.io/allow-dns-egress created
+networkpolicy.networking.k8s.io/allow-frontend-to-api created
+networkpolicy.networking.k8s.io/allow-frontend-egress-to-api created
+networkpolicy.networking.k8s.io/allow-cache-ingress created
+networkpolicy.networking.k8s.io/allow-cache-client-egress created
+========== VERIFY ALL SIX POLICIES ==========
+NAME                           POD-SELECTOR        AGE
+allow-cache-client-egress      cache-access=true   8s
+allow-cache-ingress            app=cache           8s
+allow-dns-egress               <none>              8s
+allow-frontend-egress-to-api   role=frontend       8s
+allow-frontend-to-api          app=api             8s
+default-deny-all               <none>              60s
+========== VERIFY CLIENT HEALTH AND DNS ==========
+deployment "frontend" successfully rolled out
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+
+Name:	api.payments.svc.cluster.local
+Address: 10.96.45.140
+
+PASS: frontend DNS operational
+deployment "intruder" successfully rolled out
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+
+Name:	api.payments.svc.cluster.local
+Address: 10.96.45.140
+
+PASS: intruder DNS operational
+deployment "probe" successfully rolled out
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+Name:	api.payments.svc.cluster.local
+Address: 10.96.45.140
+
+
+PASS: probe DNS operational
+========== TEST 1: FRONTEND TO API ==========
+<title>Welcome to nginx!</title>
+PASS: Authorized HTTP traffic allowed
+========== TEST 2: INTRUDER TO API ==========
+wget: download timed out
+command terminated with exit code 1
+Exit code: 1
+PASS: Unauthorized HTTP traffic blocked
+========== TEST 3: PROBE TO CACHE ==========
++PONG
+PASS: Authorized Redis traffic allowed
+========== TEST 4: FRONTEND TO CACHE ==========
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+Name:	cache.payments.svc.cluster.local
+Address: 10.96.142.178
+
+
+command terminated with exit code 1
+Exit code: 1
+PASS: Unauthorized Redis response absent
+========== VERIFY LEDGER DATA PRESERVED ==========
+txn-0001 amount=42.00 EUR
+========== FINAL NETWORK INVENTORY ==========
+NAME             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/api      ClusterIP   10.96.45.140    <none>        80/TCP     94s
+service/cache    ClusterIP   10.96.142.178   <none>        6379/TCP   94s
+service/ledger   ClusterIP   None            <none>        8080/TCP   4m44s
+
+NAME               ENDPOINTS                                   AGE
+endpoints/api      10.244.1.4:80,10.244.1.5:80,10.244.1.6:80   94s
+endpoints/cache    10.244.2.2:6379                             94s
+endpoints/ledger   10.244.1.25:8080,10.244.1.26:8080           4m44s
+
+NAME                                                           POD-SELECTOR        AGE
+networkpolicy.networking.k8s.io/allow-cache-client-egress      cache-access=true   17s
+networkpolicy.networking.k8s.io/allow-cache-ingress            app=cache           17s
+networkpolicy.networking.k8s.io/allow-dns-egress               <none>              17s
+networkpolicy.networking.k8s.io/allow-frontend-egress-to-api   role=frontend       17s
+networkpolicy.networking.k8s.io/allow-frontend-to-api          app=api             17s
+networkpolicy.networking.k8s.io/default-deny-all               <none>              69s
+NAME                        READY   STATUS    RESTARTS   AGE     IP            NODE          NOMINATED NODE   READINESS GATES
+api-596fdbd79d-5j6nd        1/1     Running   0          6m51s   10.244.1.4    ops-worker    <none>           <none>
+api-596fdbd79d-dwkrf        1/1     Running   0          6m51s   10.244.1.5    ops-worker    <none>           <none>
+api-596fdbd79d-r8lj9        1/1     Running   0          6m51s   10.244.1.6    ops-worker    <none>           <none>
+cache-7554bf7578-nklzb      1/1     Running   0          6m46s   10.244.2.2    ops-worker2   <none>           <none>
+frontend-c86f9798-m54kq     1/1     Running   0          94s     10.244.1.29   ops-worker    <none>           <none>
+intruder-6647469567-h4vtj   1/1     Running   0          94s     10.244.1.30   ops-worker    <none>           <none>
+ledger-0                    1/1     Running   0          4m1s    10.244.1.26   ops-worker    <none>           <none>
+ledger-1                    1/1     Running   0          4m38s   10.244.1.25   ops-worker    <none>           <none>
+probe-75cd7df877-h9g87      1/1     Running   0          94s     10.244.1.31   ops-worker    <none>           <none>
+true
+========== VERIFY PROVIDER SERVICE ==========
+active
+==============================================
+ TASK 5: TECHNICAL ACCEPTANCE PASS
+ ALL SIX NETWORK POLICIES PRESENT
+ DNS ACCESS RESTORED
+ ALL FOUR CONNECTIVITY TESTS PASSED
+ NINE APPLICATION PODS RUNNING
+ LEDGER TRANSACTION PRESERVED
+==============================================

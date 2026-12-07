@@ -1,0 +1,2 @@
+========== WAIT FOR STATIC POD ==========
+error: timed out waiting for the condition on pods/static-web-ops-worker

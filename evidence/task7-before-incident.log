@@ -1,0 +1,33 @@
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES              SELECTOR
+deployment.apps/api        3/3     3            3           13m     web          nginx:1.27-alpine   app=api
+deployment.apps/cache      1/1     1            1           13m     redis        redis:7.2-alpine    app=cache
+deployment.apps/frontend   1/1     1            1           7m52s   c            busybox:1.36        app=frontend
+deployment.apps/intruder   1/1     1            1           7m52s   c            busybox:1.36        app=intruder
+deployment.apps/probe      1/1     1            1           7m52s   c            busybox:1.36        app=probe
+
+NAME                      READY   AGE   CONTAINERS   IMAGES
+statefulset.apps/ledger   2/2     11m   ledger       busybox:1.36
+
+NAME             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE     SELECTOR
+service/api      ClusterIP   10.96.45.140    <none>        80/TCP     7m52s   app=api
+service/cache    ClusterIP   10.96.142.178   <none>        6379/TCP   7m52s   app=cache
+service/ledger   ClusterIP   None            <none>        8080/TCP   11m     app=ledger
+
+NAME                                  STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/data-ledger-0   Bound    pvc-5f0d0548-21b7-46af-9bb5-0b77dfe047c4   200Mi      RWO            retain-local   <unset>                 11m   Filesystem
+persistentvolumeclaim/data-ledger-1   Bound    pvc-7fb19b9f-437f-48d7-953a-a7c71d92e440   200Mi      RWO            retain-local   <unset>                 10m   Filesystem
+
+NAME                         DATA   AGE
+configmap/kube-root-ca.crt   1      14m
+configmap/release-info       1      0s
+
+NAME                                                           POD-SELECTOR        AGE
+networkpolicy.networking.k8s.io/allow-cache-client-egress      cache-access=true   6m35s
+networkpolicy.networking.k8s.io/allow-cache-ingress            app=cache           6m35s
+networkpolicy.networking.k8s.io/allow-dns-egress               <none>              6m35s
+networkpolicy.networking.k8s.io/allow-frontend-egress-to-api   role=frontend       6m35s
+networkpolicy.networking.k8s.io/allow-frontend-to-api          app=api             6m35s
+networkpolicy.networking.k8s.io/default-deny-all               <none>              7m27s
+
+NAME                                 MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+poddisruptionbudget.policy/api-pdb   2               N/A               1                     5m33s

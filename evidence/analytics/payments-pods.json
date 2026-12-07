@@ -1,0 +1,74 @@
+[
+  {
+    "name": "api-7dc67bbdfd-6fgwf",
+    "node": "ops-worker",
+    "phase": "Running",
+    "app": "api",
+    "restarts": 0,
+    "ready": true
+  },
+  {
+    "name": "api-7dc67bbdfd-rs7fn",
+    "node": "ops-worker",
+    "phase": "Running",
+    "app": "api",
+    "restarts": 0,
+    "ready": true
+  },
+  {
+    "name": "api-7dc67bbdfd-sk47t",
+    "node": "ops-worker",
+    "phase": "Running",
+    "app": "api",
+    "restarts": 0,
+    "ready": true
+  },
+  {
+    "name": "cache-7554bf7578-ljmxz",
+    "node": "ops-worker2",
+    "phase": "Running",
+    "app": "cache",
+    "restarts": 0,
+    "ready": true
+  },
+  {
+    "name": "frontend-5576b47f47-zwklb",
+    "node": "ops-worker",
+    "phase": "Running",
+    "app": "frontend",
+    "restarts": 0,
+    "ready": true
+  },
+  {
+    "name": "intruder-58b84dc9d6-db96t",
+    "node": "ops-worker",
+    "phase": "Running",
+    "app": "intruder",
+    "restarts": 0,
+    "ready": true
+  },
+  {
+    "name": "ledger-0",
+    "node": "ops-worker",
+    "phase": "Running",
+    "app": "ledger",
+    "restarts": 0,
+    "ready": true
+  },
+  {
+    "name": "ledger-1",
+    "node": "ops-worker",
+    "phase": "Running",
+    "app": "ledger",
+    "restarts": 0,
+    "ready": true
+  },
+  {
+    "name": "probe-744c97cdc6-tj68w",
+    "node": "ops-worker",
+    "phase": "Running",
+    "app": "probe",
+    "restarts": 0,
+    "ready": true
+  }
+]

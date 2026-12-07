@@ -1,0 +1,47 @@
+Name:         static-web-ops-worker
+Namespace:    default
+Priority:     0
+Node:         ops-worker/172.18.0.2
+Start Time:   Mon, 07 Dec 2026 16:52:00 +0000
+Labels:       app=static-web
+Annotations:  kubernetes.io/config.hash: b2595b4f526097219f4faf8c8a7e28c5
+              kubernetes.io/config.mirror: b2595b4f526097219f4faf8c8a7e28c5
+              kubernetes.io/config.seen: 2026-12-07T16:52:00.179288848Z
+              kubernetes.io/config.source: file
+Status:       Pending
+IP:           10.244.1.2
+IPs:
+  IP:           10.244.1.2
+Controlled By:  Node/ops-worker
+Containers:
+  web:
+    Container ID:   
+    Image:          nginx:1.27-alpine
+    Image ID:       
+    Port:           80/TCP
+    Host Port:      0/TCP
+    State:          Waiting
+      Reason:       ImagePullBackOff
+    Ready:          False
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:         <none>
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:                      <none>
+QoS Class:                    BestEffort
+Node-Selectors:               <none>
+Tolerations:                  :NoExecute op=Exists
+Events:
+  Type     Reason   Age                    From     Message
+  ----     ------   ----                   ----     -------
+  Normal   Pulling  4m47s (x4 over 6m11s)  kubelet  Pulling image "nginx:1.27-alpine"
+  Warning  Failed   4m47s (x4 over 6m11s)  kubelet  Failed to pull image "nginx:1.27-alpine": failed to pull and unpack image "docker.io/library/nginx:1.27-alpine": failed to resolve reference "docker.io/library/nginx:1.27-alpine": failed to do request: Head "https://registry-1.docker.io/v2/library/nginx/manifests/1.27-alpine": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+  Warning  Failed   4m47s (x4 over 6m11s)  kubelet  Error: ErrImagePull
+  Warning  Failed   4m36s (x6 over 6m11s)  kubelet  Error: ImagePullBackOff
+  Normal   BackOff  60s (x22 over 6m11s)   kubelet  Back-off pulling image "nginx:1.27-alpine"

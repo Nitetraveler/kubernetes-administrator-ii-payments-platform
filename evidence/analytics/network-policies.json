@@ -1,0 +1,61 @@
+[
+  {
+    "name": "allow-cache-client-egress",
+    "selector": {
+      "matchLabels": {
+        "cache-access": "true"
+      }
+    },
+    "types": [
+      "Egress"
+    ]
+  },
+  {
+    "name": "allow-cache-ingress",
+    "selector": {
+      "matchLabels": {
+        "app": "cache"
+      }
+    },
+    "types": [
+      "Ingress"
+    ]
+  },
+  {
+    "name": "allow-dns-egress",
+    "selector": {},
+    "types": [
+      "Egress"
+    ]
+  },
+  {
+    "name": "allow-frontend-egress-to-api",
+    "selector": {
+      "matchLabels": {
+        "role": "frontend"
+      }
+    },
+    "types": [
+      "Egress"
+    ]
+  },
+  {
+    "name": "allow-frontend-to-api",
+    "selector": {
+      "matchLabels": {
+        "app": "api"
+      }
+    },
+    "types": [
+      "Ingress"
+    ]
+  },
+  {
+    "name": "default-deny-all",
+    "selector": {},
+    "types": [
+      "Ingress",
+      "Egress"
+    ]
+  }
+]

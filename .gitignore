@@ -1,0 +1,26 @@
+
+!users/*.csr
+!users/*.yaml
+# Additional sensitive and temporary material
+*.crt
+*.db
+*.db.*
+*.key
+*.p12
+*.pem
+*.pfx
+*.pyc
+*.snapshot
+*.tar
+*.tar.gz
+*.token
+*.zip
+*kubeconfig*
+.env
+.env.*
+.venv/
+__pycache__/
+backup/
+backups/
+bin/
+users/*

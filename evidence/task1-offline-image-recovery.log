@@ -1,0 +1,73 @@
+========== VERIFY CLUSTER ==========
+NAME                STATUS   ROLES           AGE     VERSION
+ops-control-plane   Ready    control-plane   7m30s   v1.31.0
+ops-worker          Ready    <none>          7m14s   v1.31.0
+ops-worker2         Ready    <none>          7m14s   v1.31.0
+========== PRESERVE FAILED VALIDATION ==========
+========== CAPTURE STATIC POD DIAGNOSTICS ==========
+========== CREATE OFFLINE IMAGE IMPORT HELPER ==========
+========== EXECUTE OFFLINE IMAGE IMPORT ==========
+========== EXPORT nginx:1.27-alpine ==========
+-rw------- 1 ubuntu docker 21M Dec  7 16:58 /tmp/tmp.oVEIwVcMbC/image.tar
+========== IMPORT nginx:1.27-alpine INTO ops-control-plane ==========
+unpacking docker.io/library/nginx:1.27-alpine (sha256:62223d644fa234c3a1cc785ee14242ec47a77364226f1c811d2f669f96dc2ac8)...done
+PASS: ops-control-plane / nginx:1.27-alpine
+========== IMPORT nginx:1.27-alpine INTO ops-worker ==========
+unpacking docker.io/library/nginx:1.27-alpine (sha256:62223d644fa234c3a1cc785ee14242ec47a77364226f1c811d2f669f96dc2ac8)...done
+PASS: ops-worker / nginx:1.27-alpine
+========== IMPORT nginx:1.27-alpine INTO ops-worker2 ==========
+unpacking docker.io/library/nginx:1.27-alpine (sha256:62223d644fa234c3a1cc785ee14242ec47a77364226f1c811d2f669f96dc2ac8)...done
+PASS: ops-worker2 / nginx:1.27-alpine
+========== EXPORT redis:7.2-alpine ==========
+-rw------- 1 ubuntu docker 16M Dec  7 16:58 /tmp/tmp.oVEIwVcMbC/image.tar
+========== IMPORT redis:7.2-alpine INTO ops-control-plane ==========
+unpacking docker.io/library/redis:7.2-alpine (sha256:a2c8f9d7c49c74ebd2945e3798c71606545c5f0d90d03e9ec4a2bb8d4f56df36)...done
+PASS: ops-control-plane / redis:7.2-alpine
+========== IMPORT redis:7.2-alpine INTO ops-worker ==========
+unpacking docker.io/library/redis:7.2-alpine (sha256:a2c8f9d7c49c74ebd2945e3798c71606545c5f0d90d03e9ec4a2bb8d4f56df36)...done
+PASS: ops-worker / redis:7.2-alpine
+========== IMPORT redis:7.2-alpine INTO ops-worker2 ==========
+unpacking docker.io/library/redis:7.2-alpine (sha256:a2c8f9d7c49c74ebd2945e3798c71606545c5f0d90d03e9ec4a2bb8d4f56df36)...done
+PASS: ops-worker2 / redis:7.2-alpine
+========== EXPORT busybox:1.36 ==========
+-rw------- 1 ubuntu docker 2.2M Dec  7 16:58 /tmp/tmp.oVEIwVcMbC/image.tar
+========== IMPORT busybox:1.36 INTO ops-control-plane ==========
+unpacking docker.io/library/busybox:1.36 (sha256:b7f3d86d6e84fc17718c48bcde1450807faa2d56704205c697b4bd5df7b9e29f)...done
+PASS: ops-control-plane / busybox:1.36
+========== IMPORT busybox:1.36 INTO ops-worker ==========
+unpacking docker.io/library/busybox:1.36 (sha256:b7f3d86d6e84fc17718c48bcde1450807faa2d56704205c697b4bd5df7b9e29f)...done
+PASS: ops-worker / busybox:1.36
+========== IMPORT busybox:1.36 INTO ops-worker2 ==========
+unpacking docker.io/library/busybox:1.36 (sha256:b7f3d86d6e84fc17718c48bcde1450807faa2d56704205c697b4bd5df7b9e29f)...done
+PASS: ops-worker2 / busybox:1.36
+========== VERIFY ALL NINE IMAGE REFERENCES ==========
+PASS: ops-control-plane / nginx:1.27-alpine
+PASS: ops-control-plane / redis:7.2-alpine
+PASS: ops-control-plane / busybox:1.36
+PASS: ops-worker / nginx:1.27-alpine
+PASS: ops-worker / redis:7.2-alpine
+PASS: ops-worker / busybox:1.36
+PASS: ops-worker2 / nginx:1.27-alpine
+PASS: ops-worker2 / redis:7.2-alpine
+PASS: ops-worker2 / busybox:1.36
+========== VERIFY NODE IMAGE INVENTORY ==========
+--- ops-control-plane ---
+docker.io/library/busybox                       1.36                 b116e15507444       2.21MB
+docker.io/library/nginx                         1.27-alpine          6769dc3a703c7       21MB
+docker.io/library/redis                         7.2-alpine           80e30606f3b71       16MB
+--- ops-worker ---
+docker.io/library/busybox                       1.36                 b116e15507444       2.21MB
+docker.io/library/nginx                         1.27-alpine          6769dc3a703c7       21MB
+docker.io/library/redis                         7.2-alpine           80e30606f3b71       16MB
+--- ops-worker2 ---
+docker.io/library/busybox                       1.36                 b116e15507444       2.21MB
+docker.io/library/nginx                         1.27-alpine          6769dc3a703c7       21MB
+docker.io/library/redis                         7.2-alpine           80e30606f3b71       16MB
+========== VERIFY PROVIDER SERVICE ==========
+active
+==============================================
+ PASS: OFFLINE IMAGE IMPORT COMPLETED
+ PASS: ALL 9 IMAGE REFERENCES VERIFIED
+ PASS: PROVIDER PROXY LEFT UNCHANGED
+ PASS: EXISTING CLUSTER PRESERVED
+==============================================

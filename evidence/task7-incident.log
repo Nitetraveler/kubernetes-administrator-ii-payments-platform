@@ -1,0 +1,25 @@
+========== VERIFY RECOVERY SOURCE ==========
+backup/etcd-snap.db: OK
+========== SIMULATE OPERATOR ERROR ==========
+deployment.apps "api" deleted
+configmap "release-info" deleted
+configmap/post-backup created
+========== VERIFY INCIDENT STATE ==========
+NAME          DATA   AGE
+post-backup   1      1s
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/cache      1/1     1            1           13m
+deployment.apps/frontend   1/1     1            1           8m27s
+deployment.apps/intruder   1/1     1            1           8m27s
+deployment.apps/probe      1/1     1            1           8m27s
+
+NAME                         DATA   AGE
+configmap/kube-root-ca.crt   1      15m
+configmap/post-backup        1      1s
+==============================================
+ PASS: OPERATOR ERROR SIMULATED
+ API DEPLOYMENT DELETED
+ RELEASE MARKER DELETED
+ POST-BACKUP MARKER CREATED
+ READY FOR POINT-IN-TIME RESTORE
+==============================================

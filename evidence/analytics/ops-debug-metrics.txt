@@ -1,0 +1,5 @@
+NAME                       CPU(cores)   MEMORY(bytes)   
+crashy-5b69cfc95c-dqf2r    0m           0Mi             
+reports-587c58bf87-fjzl8   0m           2Mi             
+reports-587c58bf87-xg726   0m           2Mi             
+worker-69ccf7df5f-sdztq    0m           0Mi             

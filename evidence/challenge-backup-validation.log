@@ -1,0 +1,46 @@
+========== IDENTIFY EXACT ETCD IMAGE ==========
+ETCD image: registry.k8s.io/etcd:3.5.15-0
+========== VERIFY EXISTING ETCD HEALTH ==========
+https://127.0.0.1:2379 is healthy: successfully committed proposal: took = 9.474182ms
+========== CREATE BACKUP CRONJOB ==========
+========== PREPARE SECURE BACKUP DIRECTORY ==========
+========== DEPLOY CRONJOB ==========
+cronjob.batch/etcd-backup created
+NAME          SCHEDULE      TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+etcd-backup   */5 * * * *   <none>     False     0        <none>          0s
+========== TRIGGER MANUAL BACKUP ==========
+job.batch/etcd-backup-manual created
+job.batch/etcd-backup-manual condition met
+========== VERIFY BACKUP LOG ==========
+{"level":"info","ts":"2026-12-07T17:36:05.602713Z","caller":"snapshot/v3_snapshot.go:65","msg":"created temporary db file","path":"/backup/etcd-latest.db.part"}
+{"level":"info","ts":"2026-12-07T17:36:05.625504Z","logger":"client","caller":"v3@v3.5.15/maintenance.go:212","msg":"opened snapshot stream; downloading"}
+{"level":"info","ts":"2026-12-07T17:36:05.625555Z","caller":"snapshot/v3_snapshot.go:73","msg":"fetching snapshot","endpoint":"https://127.0.0.1:2379"}
+{"level":"info","ts":"2026-12-07T17:36:05.695541Z","logger":"client","caller":"v3@v3.5.15/maintenance.go:220","msg":"completed snapshot read; closing"}
+{"level":"info","ts":"2026-12-07T17:36:05.705697Z","caller":"snapshot/v3_snapshot.go:88","msg":"fetched snapshot","endpoint":"https://127.0.0.1:2379","size":"4.5 MB","took":"now"}
+{"level":"info","ts":"2026-12-07T17:36:05.705870Z","caller":"snapshot/v3_snapshot.go:97","msg":"saved","path":"/backup/etcd-latest.db"}
+Snapshot saved at /backup/etcd-latest.db
+========== VERIFY BACKUP NODE PLACEMENT ==========
+NAME                       READY   STATUS      RESTARTS   AGE   IP           NODE                NOMINATED NODE   READINESS GATES
+etcd-backup-manual-blkp2   0/1     Completed   0          4s    172.18.0.4   ops-control-plane   <none>           <none>
+========== VERIFY SNAPSHOT INTEGRITY ==========
++----------+----------+------------+------------+
+|   HASH   | REVISION | TOTAL KEYS | TOTAL SIZE |
++----------+----------+------------+------------+
+| ce788ae0 |     6072 |       2087 |     4.5 MB |
++----------+----------+------------+------------+
+-rw------- 1 root root 4.3M Dec  7 17:36 /var/backups/etcd/etcd-latest.db
+========== PRESERVE OFF-NODE COPY ==========
+backup/etcd-cronjob-verified.db: OK
+========== VERIFY ORIGINAL RECOVERY BACKUP ==========
+backup/etcd-snap.db: OK
+========== VERIFY CRONJOB CONFIGURATION ==========
+true
+========== VERIFY PROVIDER SERVICE ==========
+active
+==============================================
+ PASS: AUTOMATED ETCD BACKUP CRONJOB
+ PASS: ALL SIX STARTER TODOS IMPLEMENTED
+ PASS: MANUAL BACKUP JOB COMPLETED
+ PASS: SNAPSHOT INTEGRITY VERIFIED
+ PASS: OFF-NODE BACKUP PRESERVED
+==============================================

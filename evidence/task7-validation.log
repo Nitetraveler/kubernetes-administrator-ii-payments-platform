@@ -1,0 +1,119 @@
+========== REVERIFY RECOVERY SOURCE ==========
+backup/etcd-snap.db: OK
+========== VERIFY ORIGINAL CONTROL PLANE ==========
+etcd.yaml
+kube-apiserver.yaml
+kube-controller-manager.yaml
+kube-scheduler.yaml
+========== STOP CONTROL PLANE STATIC PODS ==========
+PASS: Control plane stopped
+========== VERIFY API UNAVAILABLE ==========
+Unable to connect to the server: read tcp 127.0.0.1:49106->127.0.0.1:45559: read: connection reset by peer
+========== EXTRACT ORIGINAL ETCD IDENTITY ==========
+Name: ops-control-plane
+Peer: https://172.18.0.4:2380
+========== RESTORE ETCD INTO NEW DATA DIRECTORY ==========
+2026-12-07T17:16:32Z	info	snapshot/v3_snapshot.go:265	restoring snapshot	{"path": "/root/etcd-snap.db", "wal-dir": "/var/lib/etcd-restore/member/wal", "data-dir": "/var/lib/etcd-restore", "snap-dir": "/var/lib/etcd-restore/member/snap", "initial-memory-map-size": 10737418240}
+2026-12-07T17:16:32Z	info	membership/store.go:141	Trimming membership information from the backend...
+2026-12-07T17:16:32Z	info	membership/cluster.go:421	added member	{"cluster-id": "b61dd090a9d8a70a", "local-member-id": "0", "added-peer-id": "5320353a7d98bdee", "added-peer-peer-urls": ["https://172.18.0.4:2380"]}
+2026-12-07T17:16:32Z	info	snapshot/v3_snapshot.go:293	restored snapshot	{"path": "/root/etcd-snap.db", "wal-dir": "/var/lib/etcd-restore/member/wal", "data-dir": "/var/lib/etcd-restore", "snap-dir": "/var/lib/etcd-restore/member/snap", "initial-memory-map-size": 10737418240}
+PASS: Snapshot restored successfully
+========== UPDATE ETCD HOSTPATH ==========
+87-  - hostPath:
+88:      path: /var/lib/etcd-restore
+89-      type: DirectoryOrCreate
+90-    name: etcd-data
+========== RESTART CONTROL PLANE ==========
+========== WAIT FOR API RECOVERY ==========
+PASS: Kubernetes API recovered
+========== VERIFY RESTORED ETCD ==========
+https://127.0.0.1:2379 is healthy: successfully committed proposal: took = 9.724258ms
++------------------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+|        ENDPOINT        |        ID        | VERSION | DB SIZE | IS LEADER | IS LEARNER | RAFT TERM | RAFT INDEX | RAFT APPLIED INDEX | ERRORS |
++------------------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+| https://127.0.0.1:2379 | 5320353a7d98bdee |  3.5.15 |  3.5 MB |      true |      false |         2 |         42 |                 42 |        |
++------------------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+========== VERIFY CONTROL PLANE PODS ==========
+NAME                                        READY   STATUS    RESTARTS      AGE
+etcd-ops-control-plane                      0/1     Pending   0             0s
+kube-apiserver-ops-control-plane            0/1     Running   0             25m
+kube-controller-manager-ops-control-plane   0/1     Running   1 (42s ago)   25m
+kube-scheduler-ops-control-plane            0/1     Running   1 (42s ago)   25m
+========== VERIFY ORIGINAL RELEASE MARKER ==========
+Restored release: 2024.10-r1
+========== VERIFY POST-BACKUP MARKER ABSENT ==========
+PASS: Post-backup marker absent
+========== VERIFY DELETED API DEPLOYMENT RECOVERED ==========
+deployment "api" successfully rolled out
+========== VERIFY ALL NODES ==========
+node/ops-control-plane condition met
+node/ops-worker condition met
+node/ops-worker2 condition met
+NAME                STATUS   ROLES           AGE   VERSION
+ops-control-plane   Ready    control-plane   26m   v1.31.0
+ops-worker          Ready    <none>          25m   v1.31.0
+ops-worker2         Ready    <none>          25m   v1.31.0
+========== VERIFY PERSISTENT TRANSACTION ==========
+2026-12-07T17:03:18Z started on ledger-0
+txn-0001 amount=42.00 EUR
+2026-12-07T17:03:56Z started on ledger-0
+2026-12-07T17:11:52Z started on ledger-0
+========== VERIFY ORIGINAL ETCD DATA PRESERVED ==========
+========== VERIFY OFF-NODE BACKUP ==========
+backup/etcd-snap.db: OK
+========== FINAL RECOVERY INVENTORY ==========
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES              SELECTOR
+deployment.apps/api        3/3     3            3           15m   web          nginx:1.27-alpine   app=api
+deployment.apps/cache      1/1     1            1           15m   redis        redis:7.2-alpine    app=cache
+deployment.apps/frontend   1/1     1            1           10m   c            busybox:1.36        app=frontend
+deployment.apps/intruder   1/1     1            1           10m   c            busybox:1.36        app=intruder
+deployment.apps/probe      1/1     1            1           10m   c            busybox:1.36        app=probe
+
+NAME                      READY   AGE   CONTAINERS   IMAGES
+statefulset.apps/ledger   2/2     13m   ledger       busybox:1.36
+
+NAME             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/api      ClusterIP   10.96.45.140    <none>        80/TCP     10m   app=api
+service/cache    ClusterIP   10.96.142.178   <none>        6379/TCP   10m   app=cache
+service/ledger   ClusterIP   None            <none>        8080/TCP   13m   app=ledger
+
+NAME                                  STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/data-ledger-0   Bound    pvc-5f0d0548-21b7-46af-9bb5-0b77dfe047c4   200Mi      RWO            retain-local   <unset>                 13m   Filesystem
+persistentvolumeclaim/data-ledger-1   Bound    pvc-7fb19b9f-437f-48d7-953a-a7c71d92e440   200Mi      RWO            retain-local   <unset>                 13m   Filesystem
+
+NAME                         DATA   AGE
+configmap/kube-root-ca.crt   1      16m
+configmap/release-info       1      2m30s
+
+NAME                                                           POD-SELECTOR        AGE
+networkpolicy.networking.k8s.io/allow-cache-client-egress      cache-access=true   9m5s
+networkpolicy.networking.k8s.io/allow-cache-ingress            app=cache           9m5s
+networkpolicy.networking.k8s.io/allow-dns-egress               <none>              9m5s
+networkpolicy.networking.k8s.io/allow-frontend-egress-to-api   role=frontend       9m5s
+networkpolicy.networking.k8s.io/allow-frontend-to-api          app=api             9m5s
+networkpolicy.networking.k8s.io/default-deny-all               <none>              9m57s
+
+NAME                                 MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+poddisruptionbudget.policy/api-pdb   2               N/A               1                     8m3s
+NAME                        READY   STATUS    RESTARTS   AGE     IP            NODE          NOMINATED NODE   READINESS GATES
+api-79dcbbdc8f-b4922        1/1     Running   0          4m50s   10.244.1.38   ops-worker    <none>           <none>
+api-79dcbbdc8f-plq4d        1/1     Running   0          4m52s   10.244.1.37   ops-worker    <none>           <none>
+api-79dcbbdc8f-z6t4n        1/1     Running   0          4m48s   10.244.1.39   ops-worker    <none>           <none>
+cache-7554bf7578-nklzb      1/1     Running   0          15m     10.244.2.2    ops-worker2   <none>           <none>
+frontend-5576b47f47-zwklb   1/1     Running   0          4m52s   10.244.1.34   ops-worker    <none>           <none>
+intruder-58b84dc9d6-db96t   1/1     Running   0          4m52s   10.244.1.35   ops-worker    <none>           <none>
+ledger-0                    1/1     Running   0          7m32s   10.244.1.32   ops-worker    <none>           <none>
+ledger-1                    1/1     Running   0          4m53s   10.244.1.33   ops-worker    <none>           <none>
+probe-744c97cdc6-tj68w      1/1     Running   0          4m52s   10.244.1.36   ops-worker    <none>           <none>
+ok
+active
+==============================================
+ TASK 7: TECHNICAL ACCEPTANCE PASS
+ ETCD SNAPSHOT VERIFIED
+ POINT-IN-TIME RECOVERY COMPLETED
+ ORIGINAL RELEASE MARKER RESTORED
+ POST-BACKUP MARKER ABSENT
+ THREE API REPLICAS RECOVERED
+ LEDGER TRANSACTION PRESERVED
+ ORIGINAL ETCD DATA PRESERVED
+==============================================

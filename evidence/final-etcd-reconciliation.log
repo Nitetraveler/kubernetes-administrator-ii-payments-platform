@@ -1,0 +1,78 @@
+========== VERIFY ETCD HEALTH ==========
+https://127.0.0.1:2379 is healthy: successfully committed proposal: took = 8.788446ms
+========== RECORD ORIGINAL CONTAINER ==========
+Running container: 659f973308eaeae4177ad6334d763bda251322dd4cd0ba29b697680e4f822985
+========== VERIFY BOTH BACKUPS ==========
+backup/etcd-snap.db: OK
+backup/etcd-cronjob-verified.db: OK
+========== INSPECT MIRROR POD ==========
+{
+  "name": "etcd-ops-control-plane",
+  "annotations": {
+    "kubeadm.kubernetes.io/etcd.advertise-client-urls": "https://172.18.0.4:2379",
+    "kubernetes.io/config.hash": "f23d8064c61486e24095e13dc8f03258",
+    "kubernetes.io/config.mirror": "f23d8064c61486e24095e13dc8f03258",
+    "kubernetes.io/config.seen": "2026-12-07T17:16:33.086301846Z",
+    "kubernetes.io/config.source": "file"
+  },
+  "phase": "Pending",
+  "conditions": null
+}
+========== VERIFY STATIC POD MANIFEST ==========
+========== VERIFY MIRROR POD IDENTITY ==========
+true
+========== REFRESH MIRROR OBJECT ==========
+pod "etcd-ops-control-plane" deleted
+========== WAIT FOR MIRROR RECONCILIATION ==========
+========== VERIFY ACTUAL CONTAINER PRESERVED ==========
+PASS: Original etcd container preserved
+========== VERIFY CONTROL PLANE ==========
+NAME                                        READY   STATUS    RESTARTS      AGE
+etcd-ops-control-plane                      1/1     Running   0             2s
+kube-apiserver-ops-control-plane            1/1     Running   0             51m
+kube-controller-manager-ops-control-plane   1/1     Running   1 (26m ago)   51m
+kube-scheduler-ops-control-plane            1/1     Running   1 (26m ago)   51m
+https://127.0.0.1:2379 is healthy: successfully committed proposal: took = 9.185813ms
+ok
+========== VERIFY ALL NODES ==========
+NAME                STATUS   ROLES           AGE   VERSION
+ops-control-plane   Ready    control-plane   51m   v1.31.0
+ops-worker          Ready    <none>          51m   v1.31.0
+ops-worker2         Ready    <none>          51m   v1.31.0
+========== RECHECK ORIGINAL VALIDATOR ==========
+[PASS] T1  three nodes Ready and schedulable
+[PASS] T1  static pod removed
+[PASS] T2  dana can create deployments in payments
+[PASS] T2  dana cannot delete pods
+[PASS] T2  dana can list nodes via group ops-team
+[PASS] T2  ci-bot can list pods
+[PASS] T2  ci-bot cannot list secrets
+[PASS] T3  LimitRange and ResourceQuota present
+[PASS] T3  ops-worker2 tainted dedicated=data:NoSchedule
+[PASS] T3  cache running on ops-worker2
+[PASS] T3  api has 3 ready replicas
+[PASS] T4  StorageClass retain-local uses Retain
+[PASS] T4  two ledger PVCs Bound
+[PASS] T4  ledger journal persisted across restarts
+[PASS] T5  at least six NetworkPolicies
+[PASS] T5  frontend can reach api
+[PASS] T5  intruder blocked from api
+[PASS] T5  probe can reach cache
+[PASS] T5  frontend blocked from cache
+[PASS] T6  PDB api-pdb minAvailable=2
+[PASS] T6  ops-worker uncordoned
+[PASS] T7  point-in-time restore confirmed
+[PASS] T7  etcd manifest uses restored data dir
+[PASS] T7  off-node snapshot copy exists
+[PASS] T8  ops-debug deployments fully available
+[PASS] T8  reports Service has endpoints
+[PASS] T8  kubelet config restored on ops-worker2
+[PASS] T8  metrics API serving (kubectl top)
+----------------------------------------
+PASSED: 28   FAILED: 0
+========== VERIFY PROVIDER SERVICE ==========
+active
+==============================================
+ ETCD MIRROR RECONCILIATION ATTEMPT COMPLETED
+ ORIGINAL ETCD CONTAINER PRESERVED
+==============================================

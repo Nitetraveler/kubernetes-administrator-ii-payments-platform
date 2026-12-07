@@ -1,0 +1,9 @@
+LAST SEEN   TYPE      REASON         OBJECT                      MESSAGE
+2s          Warning   FailedCreate   replicaset/api-596fdbd79d   Error creating: pods "api-596fdbd79d-l9r6g" is forbidden: exceeded quota: payments-quota, requested: pods=1, used: pods=15, limited: pods=15
+2s          Warning   FailedCreate   replicaset/api-596fdbd79d   Error creating: pods "api-596fdbd79d-28glf" is forbidden: exceeded quota: payments-quota, requested: pods=1, used: pods=15, limited: pods=15
+2s          Warning   FailedCreate   replicaset/api-596fdbd79d   Error creating: pods "api-596fdbd79d-g7z6t" is forbidden: exceeded quota: payments-quota, requested: pods=1, used: pods=15, limited: pods=15
+2s          Warning   FailedCreate   replicaset/api-596fdbd79d   Error creating: pods "api-596fdbd79d-8kfsd" is forbidden: exceeded quota: payments-quota, requested: pods=1, used: pods=15, limited: pods=15
+2s          Warning   FailedCreate   replicaset/api-596fdbd79d   Error creating: pods "api-596fdbd79d-jgrxc" is forbidden: exceeded quota: payments-quota, requested: pods=1, used: pods=15, limited: pods=15
+2s          Warning   FailedCreate   replicaset/api-596fdbd79d   Error creating: pods "api-596fdbd79d-6t9m5" is forbidden: exceeded quota: payments-quota, requested: pods=1, used: pods=15, limited: pods=15
+2s          Warning   FailedCreate   replicaset/api-596fdbd79d   Error creating: pods "api-596fdbd79d-4r7xq" is forbidden: exceeded quota: payments-quota, requested: pods=1, used: pods=15, limited: pods=15
+2s          Warning   FailedCreate   replicaset/api-596fdbd79d   Error creating: pods "api-596fdbd79d-9tm5b" is forbidden: exceeded quota: payments-quota, requested: pods=1, used: pods=15, limited: pods=15

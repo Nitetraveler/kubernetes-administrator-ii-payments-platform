@@ -1,0 +1,64 @@
+========== VERIFY LEDGER VOLUME AFFINITY ==========
+true
+PASS: data-ledger-0 bound to ops-worker
+true
+PASS: data-ledger-1 bound to ops-worker
+========== PREPARE SECURE BACKUP DIRECTORY ==========
+========== INSTALL ETCD TOOLS INSIDE NODE ==========
+========== VERIFY ETCD HEALTH ==========
+registry.k8s.io/etcd:3.5.15-0
+https://127.0.0.1:2379 is healthy: successfully committed proposal: took = 10.485222ms
++------------------+---------+-------------------+-------------------------+-------------------------+------------+
+|        ID        | STATUS  |       NAME        |       PEER ADDRS        |      CLIENT ADDRS       | IS LEARNER |
++------------------+---------+-------------------+-------------------------+-------------------------+------------+
+| 5320353a7d98bdee | started | ops-control-plane | https://172.18.0.4:2380 | https://172.18.0.4:2379 |      false |
++------------------+---------+-------------------+-------------------------+-------------------------+------------+
++------------------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+|        ENDPOINT        |        ID        | VERSION | DB SIZE | IS LEADER | IS LEARNER | RAFT TERM | RAFT INDEX | RAFT APPLIED INDEX | ERRORS |
++------------------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+| https://127.0.0.1:2379 | 5320353a7d98bdee |  3.5.15 |  3.5 MB |      true |      false |         2 |       4072 |               4072 |        |
++------------------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+========== CREATE RELEASE MARKER ==========
+configmap/release-info created
+/registry/configmaps/payments/release-info
+
+========== CAPTURE PRE-INCIDENT STATE ==========
+========== BACK UP ORIGINAL ETCD MANIFEST ==========
+========== CREATE ETCD SNAPSHOT ==========
+{"level":"info","ts":"2026-12-07T17:14:16.035457Z","caller":"snapshot/v3_snapshot.go:65","msg":"created temporary db file","path":"/root/etcd-snap.db.part"}
+{"level":"info","ts":"2026-12-07T17:14:16.044647Z","logger":"client","caller":"v3@v3.5.15/maintenance.go:212","msg":"opened snapshot stream; downloading"}
+{"level":"info","ts":"2026-12-07T17:14:16.044993Z","caller":"snapshot/v3_snapshot.go:73","msg":"fetching snapshot","endpoint":"https://127.0.0.1:2379"}
+{"level":"info","ts":"2026-12-07T17:14:16.108369Z","logger":"client","caller":"v3@v3.5.15/maintenance.go:220","msg":"completed snapshot read; closing"}
+{"level":"info","ts":"2026-12-07T17:14:16.117080Z","caller":"snapshot/v3_snapshot.go:88","msg":"fetched snapshot","endpoint":"https://127.0.0.1:2379","size":"3.5 MB","took":"now"}
+{"level":"info","ts":"2026-12-07T17:14:16.117215Z","caller":"snapshot/v3_snapshot.go:97","msg":"saved","path":"/root/etcd-snap.db"}
+Snapshot saved at /root/etcd-snap.db
+========== VERIFY SNAPSHOT STATUS ==========
++----------+----------+------------+------------+
+|   HASH   | REVISION | TOTAL KEYS | TOTAL SIZE |
++----------+----------+------------+------------+
+| da701f26 |     3744 |       1924 |     3.5 MB |
++----------+----------+------------+------------+
+========== COPY SNAPSHOT OFF NODE ==========
+========== VERIFY SNAPSHOT CHECKSUM ==========
+backup/etcd-snap.db: OK
+========== VERIFY OFF-NODE SNAPSHOT READABILITY ==========
++----------+----------+------------+------------+
+|   HASH   | REVISION | TOTAL KEYS | TOTAL SIZE |
++----------+----------+------------+------------+
+| da701f26 |     3744 |       1924 |     3.5 MB |
++----------+----------+------------+------------+
+========== VERIFY BACKUP EXCLUDED FROM GITHUB ==========
+backup/etcd-snap.db
+backup/etcd-original.yaml
+total 3.4M
+-rw------- 1 ubuntu docker   86 Dec  7 17:14 SHA256SUMS
+-rw------- 1 ubuntu docker 2.5K Dec  7 16:50 etcd-original.yaml
+-rw------- 1 ubuntu docker 3.4M Dec  7 17:14 etcd-snap.db
+==============================================
+ PASS: ETCD HEALTH VERIFIED
+ PASS: OFF-NODE SNAPSHOT CREATED
+ PASS: SNAPSHOT CHECKSUM VERIFIED
+ PASS: ORIGINAL MANIFEST PRESERVED
+ PASS: SENSITIVE BACKUP EXCLUDED FROM GIT
+ READY FOR DISASTER RECOVERY EXERCISE
+==============================================

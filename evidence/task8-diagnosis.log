@@ -1,0 +1,268 @@
+========== CREATE FAULT INJECTION SCRIPT ==========
+========== INJECT FIVE CONTROLLED FAULTS ==========
+namespace/ops-debug created
+deployment.apps/reports created
+service/reports created
+deployment.apps/worker created
+deployment.apps/crashy created
+Faults injected. Good luck.
+========== WAIT FOR FAULT SYMPTOMS ==========
+========== INSPECT CLUSTER HEALTH ==========
+NAME                STATUS     ROLES           AGE   VERSION
+ops-control-plane   Ready      control-plane   31m   v1.31.0
+ops-worker          Ready      <none>          31m   v1.31.0
+ops-worker2         NotReady   <none>          31m   v1.31.0
+Conditions:
+  Type             Status    LastHeartbeatTime                 LastTransitionTime                Reason              Message
+  ----             ------    -----------------                 ------------------                ------              -------
+  MemoryPressure   Unknown   Mon, 07 Dec 2026 17:19:00 +0000   Mon, 07 Dec 2026 17:22:00 +0000   NodeStatusUnknown   Kubelet stopped posting node status.
+  DiskPressure     Unknown   Mon, 07 Dec 2026 17:19:00 +0000   Mon, 07 Dec 2026 17:22:00 +0000   NodeStatusUnknown   Kubelet stopped posting node status.
+  PIDPressure      Unknown   Mon, 07 Dec 2026 17:19:00 +0000   Mon, 07 Dec 2026 17:22:00 +0000   NodeStatusUnknown   Kubelet stopped posting node status.
+  Ready            Unknown   Mon, 07 Dec 2026 17:19:00 +0000   Mon, 07 Dec 2026 17:22:00 +0000   NodeStatusUnknown   Kubelet stopped posting node status.
+Addresses:
+========== FAULT 1: KUBELET DIAGNOSTICS ==========
+Dec 07 17:12:26 ops-worker2 kubelet[223]: E1207 17:12:26.660768     223 log.go:32] "ContainerStatus from runtime service failed" err="rpc error: code = NotFound desc = an error occurred when try to find container \"7f5470cce70e0d1321ec88bd2295a102e536f3fecb23c0fc33a7a8057b4fb75f\": not found" containerID="7f5470cce70e0d1321ec88bd2295a102e536f3fecb23c0fc33a7a8057b4fb75f"
+Dec 07 17:12:26 ops-worker2 kubelet[223]: I1207 17:12:26.660800     223 pod_container_deletor.go:53] "DeleteContainer returned error" containerID={"Type":"containerd","ID":"7f5470cce70e0d1321ec88bd2295a102e536f3fecb23c0fc33a7a8057b4fb75f"} err="failed to get container status \"7f5470cce70e0d1321ec88bd2295a102e536f3fecb23c0fc33a7a8057b4fb75f\": rpc error: code = NotFound desc = an error occurred when try to find container \"7f5470cce70e0d1321ec88bd2295a102e536f3fecb23c0fc33a7a8057b4fb75f\": not found"
+Dec 07 17:12:26 ops-worker2 kubelet[223]: I1207 17:12:26.660824     223 scope.go:117] "RemoveContainer" containerID="6a64434358cd3e26edce327c08cbedd1bc25f3f95dd643b90506a6ad115d9970"
+Dec 07 17:12:26 ops-worker2 kubelet[223]: I1207 17:12:26.673915     223 scope.go:117] "RemoveContainer" containerID="62d40aa098a7e0613ace20fd801e6d1b4043ab5917825d228e364da7fcdd4cce"
+Dec 07 17:12:26 ops-worker2 kubelet[223]: I1207 17:12:26.692964     223 scope.go:117] "RemoveContainer" containerID="62d40aa098a7e0613ace20fd801e6d1b4043ab5917825d228e364da7fcdd4cce"
+Dec 07 17:12:26 ops-worker2 kubelet[223]: E1207 17:12:26.693569     223 log.go:32] "ContainerStatus from runtime service failed" err="rpc error: code = NotFound desc = an error occurred when try to find container \"62d40aa098a7e0613ace20fd801e6d1b4043ab5917825d228e364da7fcdd4cce\": not found" containerID="62d40aa098a7e0613ace20fd801e6d1b4043ab5917825d228e364da7fcdd4cce"
+Dec 07 17:12:26 ops-worker2 kubelet[223]: I1207 17:12:26.693609     223 pod_container_deletor.go:53] "DeleteContainer returned error" containerID={"Type":"containerd","ID":"62d40aa098a7e0613ace20fd801e6d1b4043ab5917825d228e364da7fcdd4cce"} err="failed to get container status \"62d40aa098a7e0613ace20fd801e6d1b4043ab5917825d228e364da7fcdd4cce\": rpc error: code = NotFound desc = an error occurred when try to find container \"62d40aa098a7e0613ace20fd801e6d1b4043ab5917825d228e364da7fcdd4cce\": not found"
+Dec 07 17:12:26 ops-worker2 kubelet[223]: I1207 17:12:26.771111     223 kubelet_volumes.go:163] "Cleaned up orphaned pod volumes dir" podUID="9b856b65-2bfa-4b90-94a4-26dcd228fc21" path="/var/lib/kubelet/pods/9b856b65-2bfa-4b90-94a4-26dcd228fc21/volumes"
+Dec 07 17:12:26 ops-worker2 kubelet[223]: I1207 17:12:26.771629     223 kubelet_volumes.go:163] "Cleaned up orphaned pod volumes dir" podUID="a7fb12be-fecd-4bb3-b50c-31c7fa0eec12" path="/var/lib/kubelet/pods/a7fb12be-fecd-4bb3-b50c-31c7fa0eec12/volumes"
+Dec 07 17:12:26 ops-worker2 kubelet[223]: I1207 17:12:26.772040     223 kubelet_volumes.go:163] "Cleaned up orphaned pod volumes dir" podUID="bb50f780-507a-428c-b04a-528b061c90d1" path="/var/lib/kubelet/pods/bb50f780-507a-428c-b04a-528b061c90d1/volumes"
+Dec 07 17:12:56 ops-worker2 kubelet[223]: I1207 17:12:56.862895     223 scope.go:117] "RemoveContainer" containerID="31bcd85169cbe1642811560c6fb7fade0b774b8fe632461dd808388c0a7a17e6"
+Dec 07 17:16:18 ops-worker2 kubelet[223]: E1207 17:16:18.609037     223 controller.go:195] "Failed to update lease" err="Put \"https://ops-control-plane:6443/apis/coordination.k8s.io/v1/namespaces/kube-node-lease/leases/ops-worker2?timeout=10s\": net/http: request canceled (Client.Timeout exceeded while awaiting headers)"
+Dec 07 17:16:28 ops-worker2 kubelet[223]: E1207 17:16:28.609457     223 controller.go:195] "Failed to update lease" err="Put \"https://ops-control-plane:6443/apis/coordination.k8s.io/v1/namespaces/kube-node-lease/leases/ops-worker2?timeout=10s\": net/http: request canceled (Client.Timeout exceeded while awaiting headers)"
+Dec 07 17:16:28 ops-worker2 kubelet[223]: E1207 17:16:28.612053     223 controller.go:195] "Failed to update lease" err="Put \"https://ops-control-plane:6443/apis/coordination.k8s.io/v1/namespaces/kube-node-lease/leases/ops-worker2?timeout=10s\": dial tcp 172.18.0.4:6443: connect: connection refused"
+Dec 07 17:16:28 ops-worker2 kubelet[223]: E1207 17:16:28.614279     223 controller.go:195] "Failed to update lease" err="Put \"https://ops-control-plane:6443/apis/coordination.k8s.io/v1/namespaces/kube-node-lease/leases/ops-worker2?timeout=10s\": dial tcp 172.18.0.4:6443: connect: connection refused"
+Dec 07 17:16:28 ops-worker2 kubelet[223]: E1207 17:16:28.616545     223 controller.go:195] "Failed to update lease" err="Put \"https://ops-control-plane:6443/apis/coordination.k8s.io/v1/namespaces/kube-node-lease/leases/ops-worker2?timeout=10s\": dial tcp 172.18.0.4:6443: connect: connection refused"
+Dec 07 17:16:28 ops-worker2 kubelet[223]: I1207 17:16:28.616604     223 controller.go:115] "failed to update lease using latest lease, fallback to ensure lease" err="failed 5 attempts to update lease"
+Dec 07 17:16:28 ops-worker2 kubelet[223]: E1207 17:16:28.617670     223 controller.go:145] "Failed to ensure lease exists, will retry" err="Get \"https://ops-control-plane:6443/apis/coordination.k8s.io/v1/namespaces/kube-node-lease/leases/ops-worker2?timeout=10s\": dial tcp 172.18.0.4:6443: connect: connection refused" interval="200ms"
+Dec 07 17:16:28 ops-worker2 kubelet[223]: E1207 17:16:28.819374     223 controller.go:145] "Failed to ensure lease exists, will retry" err="Get \"https://ops-control-plane:6443/apis/coordination.k8s.io/v1/namespaces/kube-node-lease/leases/ops-worker2?timeout=10s\": dial tcp 172.18.0.4:6443: connect: connection refused" interval="400ms"
+Dec 07 17:16:29 ops-worker2 kubelet[223]: E1207 17:16:29.221091     223 controller.go:145] "Failed to ensure lease exists, will retry" err="Get \"https://ops-control-plane:6443/apis/coordination.k8s.io/v1/namespaces/kube-node-lease/leases/ops-worker2?timeout=10s\": dial tcp 172.18.0.4:6443: connect: connection refused" interval="800ms"
+Dec 07 17:16:30 ops-worker2 kubelet[223]: E1207 17:16:30.023293     223 controller.go:145] "Failed to ensure lease exists, will retry" err="Get \"https://ops-control-plane:6443/apis/coordination.k8s.io/v1/namespaces/kube-node-lease/leases/ops-worker2?timeout=10s\": dial tcp 172.18.0.4:6443: connect: connection refused" interval="1.6s"
+Dec 07 17:16:31 ops-worker2 kubelet[223]: E1207 17:16:31.625466     223 controller.go:145] "Failed to ensure lease exists, will retry" err="Get \"https://ops-control-plane:6443/apis/coordination.k8s.io/v1/namespaces/kube-node-lease/leases/ops-worker2?timeout=10s\": dial tcp 172.18.0.4:6443: connect: connection refused" interval="3.2s"
+Dec 07 17:16:34 ops-worker2 kubelet[223]: E1207 17:16:34.828137     223 controller.go:145] "Failed to ensure lease exists, will retry" err="Get \"https://ops-control-plane:6443/apis/coordination.k8s.io/v1/namespaces/kube-node-lease/leases/ops-worker2?timeout=10s\": dial tcp 172.18.0.4:6443: connect: connection refused" interval="6.4s"
+Dec 07 17:16:38 ops-worker2 kubelet[223]: E1207 17:16:38.303604     223 reflector.go:158] "Unhandled Error" err="object-\"kube-system\"/\"kube-root-ca.crt\": Failed to watch *v1.ConfigMap: unknown (get configmaps)" logger="UnhandledError"
+Dec 07 17:16:38 ops-worker2 kubelet[223]: E1207 17:16:38.303905     223 reflector.go:158] "Unhandled Error" err="object-\"kube-system\"/\"kube-proxy\": Failed to watch *v1.ConfigMap: unknown (get configmaps)" logger="UnhandledError"
+Dec 07 17:21:25 ops-worker2 systemd[1]: Stopping kubelet.service - kubelet: The Kubernetes Node Agent...
+Dec 07 17:21:25 ops-worker2 systemd[1]: kubelet.service: Deactivated successfully.
+Dec 07 17:21:25 ops-worker2 systemd[1]: Stopped kubelet.service - kubelet: The Kubernetes Node Agent.
+Dec 07 17:21:25 ops-worker2 systemd[1]: kubelet.service: Consumed 18.373s CPU time.
+Dec 07 17:21:25 ops-worker2 systemd[1]: kubelet.service - kubelet: The Kubernetes Node Agent was skipped because of an unmet condition check (ConditionPathExists=/var/lib/kubelet/config.yaml).
+PASS: Missing kubelet configuration confirmed
+========== INSPECT BROKEN WORKLOADS ==========
+NAME                       READY   STATUS             RESTARTS      AGE   IP            NODE         NOMINATED NODE   READINESS GATES
+crashy-757ddb7df-xcm8l     0/1     CrashLoopBackOff   3 (18s ago)   61s   10.244.1.41   ops-worker   <none>           <none>
+reports-57cb65d596-cdlwv   0/1     ErrImagePull       0             61s   10.244.1.40   ops-worker   <none>           <none>
+reports-57cb65d596-wkll6   0/1     ErrImagePull       0             61s   10.244.1.42   ops-worker   <none>           <none>
+worker-ff74cfb49-8l9zj     0/1     Pending            0             61s   <none>        <none>       <none>           <none>
+LAST SEEN   TYPE      REASON              OBJECT                          MESSAGE
+61s         Warning   FailedScheduling    pod/worker-ff74cfb49-8l9zj      0/3 nodes are available: 1 Insufficient memory, 1 node(s) had untolerated taint {dedicated: data}, 1 node(s) had untolerated taint {node-role.kubernetes.io/control-plane: }. preemption: 0/3 nodes are available: 1 No preemption victims found for incoming pod, 2 Preemption is not helpful for scheduling.
+61s         Normal    SuccessfulCreate    replicaset/reports-57cb65d596   Created pod: reports-57cb65d596-wkll6
+61s         Normal    ScalingReplicaSet   deployment/reports              Scaled up replica set reports-57cb65d596 to 2
+61s         Normal    Scheduled           pod/crashy-757ddb7df-xcm8l      Successfully assigned ops-debug/crashy-757ddb7df-xcm8l to ops-worker
+61s         Normal    ScalingReplicaSet   deployment/worker               Scaled up replica set worker-ff74cfb49 to 1
+61s         Normal    SuccessfulCreate    replicaset/crashy-757ddb7df     Created pod: crashy-757ddb7df-xcm8l
+61s         Normal    ScalingReplicaSet   deployment/crashy               Scaled up replica set crashy-757ddb7df to 1
+61s         Normal    Scheduled           pod/reports-57cb65d596-cdlwv    Successfully assigned ops-debug/reports-57cb65d596-cdlwv to ops-worker
+61s         Normal    SuccessfulCreate    replicaset/reports-57cb65d596   Created pod: reports-57cb65d596-cdlwv
+61s         Normal    Scheduled           pod/reports-57cb65d596-wkll6    Successfully assigned ops-debug/reports-57cb65d596-wkll6 to ops-worker
+61s         Normal    SuccessfulCreate    replicaset/worker-ff74cfb49     Created pod: worker-ff74cfb49-8l9zj
+60s         Warning   FailedMount         pod/reports-57cb65d596-wkll6    MountVolume.SetUp failed for volume "kube-api-access-j6dz7" : failed to sync configmap cache: timed out waiting for the condition
+23s         Normal    Pulling             pod/reports-57cb65d596-wkll6    Pulling image "nginx:1.27-alpne"
+23s         Warning   Failed              pod/reports-57cb65d596-wkll6    Failed to pull image "nginx:1.27-alpne": failed to pull and unpack image "docker.io/library/nginx:1.27-alpne": failed to resolve reference "docker.io/library/nginx:1.27-alpne": failed to do request: Head "https://registry-1.docker.io/v2/library/nginx/manifests/1.27-alpne": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+23s         Warning   Failed              pod/reports-57cb65d596-wkll6    Error: ErrImagePull
+20s         Warning   Failed              pod/reports-57cb65d596-cdlwv    Error: ErrImagePull
+20s         Warning   Failed              pod/reports-57cb65d596-cdlwv    Failed to pull image "nginx:1.27-alpne": failed to pull and unpack image "docker.io/library/nginx:1.27-alpne": failed to resolve reference "docker.io/library/nginx:1.27-alpne": failed to do request: Head "https://registry-1.docker.io/v2/library/nginx/manifests/1.27-alpne": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+20s         Normal    Pulling             pod/reports-57cb65d596-cdlwv    Pulling image "nginx:1.27-alpne"
+18s         Normal    Started             pod/crashy-757ddb7df-xcm8l      Started container app
+18s         Normal    Created             pod/crashy-757ddb7df-xcm8l      Created container app
+18s         Normal    Pulled              pod/crashy-757ddb7df-xcm8l      Container image "busybox:1.36" already present on machine
+12s         Normal    BackOff             pod/reports-57cb65d596-wkll6    Back-off pulling image "nginx:1.27-alpne"
+12s         Warning   Failed              pod/reports-57cb65d596-wkll6    Error: ImagePullBackOff
+6s          Warning   BackOff             pod/crashy-757ddb7df-xcm8l      Back-off restarting failed container app in pod crashy-757ddb7df-xcm8l_ops-debug(6b4f0873-2f12-4790-86dc-2cd434a02faa)
+5s          Warning   Failed              pod/reports-57cb65d596-cdlwv    Error: ImagePullBackOff
+5s          Normal    BackOff             pod/reports-57cb65d596-cdlwv    Back-off pulling image "nginx:1.27-alpne"
+========== FAULT 2: IMAGE DIAGNOSTICS ==========
+Name:             reports-57cb65d596-cdlwv
+Namespace:        ops-debug
+Priority:         0
+Service Account:  default
+Node:             ops-worker/172.18.0.2
+Start Time:       Mon, 07 Dec 2026 17:21:25 +0000
+Labels:           app=reports
+                  pod-template-hash=57cb65d596
+Annotations:      <none>
+Status:           Pending
+IP:               10.244.1.40
+IPs:
+  IP:           10.244.1.40
+Controlled By:  ReplicaSet/reports-57cb65d596
+Containers:
+  web:
+    Container ID:   
+    Image:          nginx:1.27-alpne
+    Image ID:       
+    Port:           80/TCP
+    Host Port:      0/TCP
+    State:          Waiting
+      Reason:       ErrImagePull
+    Ready:          False
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-c28df (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-c28df:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    ConfigMapOptional:       <nil>
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                From               Message
+  ----     ------     ----               ----               -------
+  Normal   Scheduled  61s                default-scheduler  Successfully assigned ops-debug/reports-57cb65d596-cdlwv to ops-worker
+  Normal   Pulling    20s (x3 over 59s)  kubelet            Pulling image "nginx:1.27-alpne"
+  Warning  Failed     20s (x3 over 59s)  kubelet            Failed to pull image "nginx:1.27-alpne": failed to pull and unpack image "docker.io/library/nginx:1.27-alpne": failed to resolve reference "docker.io/library/nginx:1.27-alpne": failed to do request: Head "https://registry-1.docker.io/v2/library/nginx/manifests/1.27-alpne": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+  Warning  Failed     20s (x3 over 59s)  kubelet            Error: ErrImagePull
+  Normal   BackOff    5s (x3 over 59s)   kubelet            Back-off pulling image "nginx:1.27-alpne"
+  Warning  Failed     5s (x3 over 59s)   kubelet            Error: ImagePullBackOff
+
+
+Name:             reports-57cb65d596-wkll6
+Namespace:        ops-debug
+Priority:         0
+Service Account:  default
+Node:             ops-worker/172.18.0.2
+Start Time:       Mon, 07 Dec 2026 17:21:25 +0000
+Labels:           app=reports
+                  pod-template-hash=57cb65d596
+Annotations:      <none>
+Status:           Pending
+IP:               10.244.1.42
+IPs:
+  IP:           10.244.1.42
+Controlled By:  ReplicaSet/reports-57cb65d596
+Containers:
+  web:
+    Container ID:   
+    Image:          nginx:1.27-alpne
+    Image ID:       
+    Port:           80/TCP
+    Host Port:      0/TCP
+    State:          Waiting
+      Reason:       ErrImagePull
+    Ready:          False
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-j6dz7 (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-j6dz7:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    ConfigMapOptional:       <nil>
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason       Age                From               Message
+  ----     ------       ----               ----               -------
+  Normal   Scheduled    61s                default-scheduler  Successfully assigned ops-debug/reports-57cb65d596-wkll6 to ops-worker
+  Warning  FailedMount  60s                kubelet            MountVolume.SetUp failed for volume "kube-api-access-j6dz7" : failed to sync configmap cache: timed out waiting for the condition
+  Normal   Pulling      23s (x3 over 59s)  kubelet            Pulling image "nginx:1.27-alpne"
+  Warning  Failed       23s (x3 over 59s)  kubelet            Failed to pull image "nginx:1.27-alpne": failed to pull and unpack image "docker.io/library/nginx:1.27-alpne": failed to resolve reference "docker.io/library/nginx:1.27-alpne": failed to do request: Head "https://registry-1.docker.io/v2/library/nginx/manifests/1.27-alpne": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+  Warning  Failed       23s (x3 over 59s)  kubelet            Error: ErrImagePull
+  Normal   BackOff      12s (x3 over 58s)  kubelet            Back-off pulling image "nginx:1.27-alpne"
+  Warning  Failed       12s (x3 over 58s)  kubelet            Error: ImagePullBackOff
+PASS: Incorrect image tag confirmed
+========== FAULT 3: SERVICE SELECTOR ==========
+NAME      ENDPOINTS   AGE
+reports   <none>      61s
+{"app":"report"}
+NAME                       READY   STATUS             RESTARTS      AGE   LABELS
+crashy-757ddb7df-xcm8l     0/1     CrashLoopBackOff   3 (18s ago)   61s   app=crashy,pod-template-hash=757ddb7df
+reports-57cb65d596-cdlwv   0/1     ErrImagePull       0             61s   app=reports,pod-template-hash=57cb65d596
+reports-57cb65d596-wkll6   0/1     ErrImagePull       0             61s   app=reports,pod-template-hash=57cb65d596
+worker-ff74cfb49-8l9zj     0/1     Pending            0             61s   app=worker,pod-template-hash=ff74cfb49
+PASS: Service selector mismatch confirmed
+========== FAULT 4: RESOURCE SCHEDULING ==========
+Name:             worker-ff74cfb49-8l9zj
+Namespace:        ops-debug
+Priority:         0
+Service Account:  default
+Node:             <none>
+Labels:           app=worker
+                  pod-template-hash=ff74cfb49
+Annotations:      <none>
+Status:           Pending
+IP:               
+IPs:              <none>
+Controlled By:    ReplicaSet/worker-ff74cfb49
+Containers:
+  w:
+    Image:      busybox:1.36
+    Port:       <none>
+    Host Port:  <none>
+    Command:
+      sh
+      -c
+      while true; do sleep 3600; done
+    Requests:
+      cpu:        50m
+      memory:     64Gi
+    Environment:  <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-wdbxd (ro)
+Conditions:
+  Type           Status
+  PodScheduled   False 
+Volumes:
+  kube-api-access-wdbxd:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    ConfigMapOptional:       <nil>
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason            Age   From               Message
+  ----     ------            ----  ----               -------
+  Warning  FailedScheduling  61s   default-scheduler  0/3 nodes are available: 1 Insufficient memory, 1 node(s) had untolerated taint {dedicated: data}, 1 node(s) had untolerated taint {node-role.kubernetes.io/control-plane: }. preemption: 0/3 nodes are available: 1 No preemption victims found for incoming pod, 2 Preemption is not helpful for scheduling.
+PASS: Excessive memory request confirmed
+========== FAULT 5: APPLICATION CRASH ==========
+booting reports worker...
+FATAL: APP_MODE not set
+PASS: Missing environment configuration confirmed
+==============================================
+ PASS: ALL FIVE FAULTS INJECTED
+ PASS: ALL FIVE ROOT CAUSES IDENTIFIED
+ READY FOR CONTROLLED REMEDIATION
+==============================================

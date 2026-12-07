@@ -1,0 +1,20 @@
+{
+  "hard": {
+    "limits.cpu": "4",
+    "limits.memory": "4Gi",
+    "persistentvolumeclaims": "5",
+    "pods": "15",
+    "requests.cpu": "2",
+    "requests.memory": "2Gi",
+    "requests.storage": "5Gi"
+  },
+  "used": {
+    "limits.cpu": "1800m",
+    "limits.memory": "1152Mi",
+    "persistentvolumeclaims": "2",
+    "pods": "9",
+    "requests.cpu": "900m",
+    "requests.memory": "576Mi",
+    "requests.storage": "400Mi"
+  }
+}

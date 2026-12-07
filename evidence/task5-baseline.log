@@ -1,0 +1,61 @@
+========== CREATE NETWORK SERVICES ==========
+========== CREATE THREE TEST CLIENTS ==========
+service/api created
+service/api-public created
+service/cache created
+deployment.apps/frontend created
+deployment.apps/intruder created
+deployment.apps/probe created
+========== VERIFY CLIENT READINESS ==========
+Waiting for deployment "frontend" rollout to finish: 0 of 1 updated replicas are available...
+deployment "frontend" successfully rolled out
+deployment "intruder" successfully rolled out
+deployment "probe" successfully rolled out
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/api          ClusterIP   10.96.45.140    <none>        80/TCP         2s
+service/api-public   NodePort    10.96.245.85    <none>        80:30080/TCP   2s
+service/cache        ClusterIP   10.96.142.178   <none>        6379/TCP       2s
+service/ledger       ClusterIP   None            <none>        8080/TCP       3m12s
+
+NAME                   ENDPOINTS                                   AGE
+endpoints/api          10.244.1.4:80,10.244.1.5:80,10.244.1.6:80   2s
+endpoints/api-public   10.244.1.4:80,10.244.1.5:80,10.244.1.6:80   2s
+endpoints/cache        10.244.2.2:6379                             2s
+endpoints/ledger       10.244.1.25:8080,10.244.1.26:8080           3m12s
+========== VERIFY DNS RESOLUTION ==========
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+Name:	api.payments.svc.cluster.local
+Address: 10.96.45.140
+
+
+========== VERIFY BASELINE HTTP ACCESS ==========
+<title>Welcome to nginx!</title>
+========== VERIFY BASELINE REDIS ACCESS ==========
++PONG
+========== VERIFY EXTERNAL NODEPORT ==========
+<title>Welcome to nginx!</title>
+PASS: NodePort connectivity verified
+========== REMOVE EXTERNAL EXPOSURE ==========
+service "api-public" deleted
+========== VERIFY WORKLOADS ==========
+NAME                        READY   STATUS    RESTARTS   AGE     IP            NODE          NOMINATED NODE   READINESS GATES
+api-596fdbd79d-5j6nd        1/1     Running   0          5m20s   10.244.1.4    ops-worker    <none>           <none>
+api-596fdbd79d-dwkrf        1/1     Running   0          5m20s   10.244.1.5    ops-worker    <none>           <none>
+api-596fdbd79d-r8lj9        1/1     Running   0          5m20s   10.244.1.6    ops-worker    <none>           <none>
+cache-7554bf7578-nklzb      1/1     Running   0          5m15s   10.244.2.2    ops-worker2   <none>           <none>
+frontend-c86f9798-m54kq     1/1     Running   0          3s      10.244.1.29   ops-worker    <none>           <none>
+intruder-6647469567-h4vtj   1/1     Running   0          3s      10.244.1.30   ops-worker    <none>           <none>
+ledger-0                    1/1     Running   0          2m30s   10.244.1.26   ops-worker    <none>           <none>
+ledger-1                    1/1     Running   0          3m7s    10.244.1.25   ops-worker    <none>           <none>
+probe-75cd7df877-h9g87      1/1     Running   0          3s      10.244.1.31   ops-worker    <none>           <none>
+========== INSPECT NETWORK POLICY ENGINE ==========
+docker.io/kindest/kindnetd:v20241108-5c6d2daf
+==============================================
+ PASS: SERVICE DISCOVERY VERIFIED
+ PASS: BASELINE HTTP CONNECTIVITY
+ PASS: BASELINE REDIS CONNECTIVITY
+ PASS: NODEPORT ACCESS VERIFIED
+ PASS: EXTERNAL EXPOSURE REMOVED
+==============================================

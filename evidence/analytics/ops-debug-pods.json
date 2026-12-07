@@ -1,0 +1,34 @@
+[
+  {
+    "name": "crashy-5b69cfc95c-dqf2r",
+    "node": "ops-worker",
+    "phase": "Running",
+    "app": "crashy",
+    "restarts": 0,
+    "ready": true
+  },
+  {
+    "name": "reports-587c58bf87-fjzl8",
+    "node": "ops-worker",
+    "phase": "Running",
+    "app": "reports",
+    "restarts": 0,
+    "ready": true
+  },
+  {
+    "name": "reports-587c58bf87-xg726",
+    "node": "ops-worker",
+    "phase": "Running",
+    "app": "reports",
+    "restarts": 0,
+    "ready": true
+  },
+  {
+    "name": "worker-69ccf7df5f-sdztq",
+    "node": "ops-worker",
+    "phase": "Running",
+    "app": "worker",
+    "restarts": 0,
+    "ready": true
+  }
+]

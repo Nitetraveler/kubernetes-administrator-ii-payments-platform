@@ -1,0 +1,74 @@
+========== INSPECT ACTUAL WORKER CONTAINERS ==========
+CONTAINER           IMAGE               CREATED             STATE               NAME                ATTEMPT             POD ID              POD
+898a3089d9293       b116e15507444       21 minutes ago      Running             c                   0                   b97db2f79a237       probe-744c97cdc6-tj68w
+c266885b539c5       b116e15507444       21 minutes ago      Running             c                   0                   accbcce4ada92       intruder-58b84dc9d6-db96t
+b55c901d2bb4e       b116e15507444       21 minutes ago      Running             c                   0                   d97e9eb45132c       frontend-5576b47f47-zwklb
+6c4de3b80e30c       b116e15507444       21 minutes ago      Running             ledger              0                   2087fba4706e8       ledger-1
+359201decf6f6       b116e15507444       21 minutes ago      Running             ledger              0                   649a63dc18938       ledger-0
+d086ada243e24       50415e5d05f05       42 minutes ago      Running             kindnet-cni         0                   c71ec7591a347       kindnet-cnn6c
+2f0937a496b8f       aa32fdc5fd8ef       42 minutes ago      Running             kube-proxy          0                   7f1912d774fe6       kube-proxy-d7d4l
+========== VERIFY API CONTAINER ==========
+error: Internal error occurred: unable to upgrade connection: pod does not exist
+WARNING: Original API container unavailable
+========== RECONCILE API DEPLOYMENT ==========
+deployment.apps/api restarted
+Waiting for deployment "api" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...
+deployment "api" successfully rolled out
+========== VERIFY NEW API PODS ==========
+NAME                   READY   STATUS              RESTARTS   AGE   IP            NODE         NOMINATED NODE   READINESS GATES
+api-79dcbbdc8f-z6t4n   0/1     ContainerCreating   0          21m   <none>        ops-worker   <none>           <none>
+api-7dc67bbdfd-6fgwf   1/1     Running             0          4s    10.244.1.43   ops-worker   <none>           <none>
+api-7dc67bbdfd-rs7fn   1/1     Running             0          2s    10.244.1.45   ops-worker   <none>           <none>
+api-7dc67bbdfd-sk47t   1/1     Running             0          3s    10.244.1.44   ops-worker   <none>           <none>
+NAME   ENDPOINTS                                      AGE
+api    10.244.1.43:80,10.244.1.44:80,10.244.1.45:80   27m
+========== VERIFY FRONTEND CONNECTIVITY ==========
+<title>Welcome to nginx!</title>
+========== VERIFY LEDGER DATA ==========
+txn-0001 amount=42.00 EUR
+========== VERIFY REDIS ==========
++PONG
+========== INSPECT TASK 8 FAULTS ==========
+NAME                      READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES             SELECTOR
+deployment.apps/crashy    0/1     1            0           12m   app          busybox:1.36       app=crashy
+deployment.apps/reports   0/2     2            0           12m   web          nginx:1.27-alpne   app=reports
+deployment.apps/worker    0/1     1            0           12m   w            busybox:1.36       app=worker
+
+NAME                           READY   STATUS             RESTARTS      AGE   IP            NODE         NOMINATED NODE   READINESS GATES
+pod/crashy-757ddb7df-xcm8l     0/1     CrashLoopBackOff   7 (57s ago)   12m   10.244.1.41   ops-worker   <none>           <none>
+pod/reports-57cb65d596-cdlwv   0/1     ImagePullBackOff   0             12m   10.244.1.40   ops-worker   <none>           <none>
+pod/reports-57cb65d596-wkll6   0/1     ImagePullBackOff   0             12m   10.244.1.42   ops-worker   <none>           <none>
+pod/worker-ff74cfb49-8l9zj     0/1     Pending            0             12m   <none>        <none>       <none>           <none>
+
+NAME              TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE   SELECTOR
+service/reports   ClusterIP   10.96.234.104   <none>        80/TCP    12m   app=report
+12m         Normal    ScalingReplicaSet   deployment/crashy               Scaled up replica set crashy-757ddb7df to 1
+12m         Normal    Scheduled           pod/reports-57cb65d596-cdlwv    Successfully assigned ops-debug/reports-57cb65d596-cdlwv to ops-worker
+12m         Normal    Scheduled           pod/reports-57cb65d596-wkll6    Successfully assigned ops-debug/reports-57cb65d596-wkll6 to ops-worker
+12m         Normal    Scheduled           pod/crashy-757ddb7df-xcm8l      Successfully assigned ops-debug/crashy-757ddb7df-xcm8l to ops-worker
+12m         Warning   FailedMount         pod/reports-57cb65d596-wkll6    MountVolume.SetUp failed for volume "kube-api-access-j6dz7" : failed to sync configmap cache: timed out waiting for the condition
+10m         Normal    Pulling             pod/reports-57cb65d596-wkll6    Pulling image "nginx:1.27-alpne"
+10m         Warning   Failed              pod/reports-57cb65d596-wkll6    Failed to pull image "nginx:1.27-alpne": failed to pull and unpack image "docker.io/library/nginx:1.27-alpne": failed to resolve reference "docker.io/library/nginx:1.27-alpne": failed to do request: Head "https://registry-1.docker.io/v2/library/nginx/manifests/1.27-alpne": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+10m         Warning   Failed              pod/reports-57cb65d596-wkll6    Error: ErrImagePull
+10m         Warning   Failed              pod/reports-57cb65d596-cdlwv    Error: ErrImagePull
+10m         Warning   Failed              pod/reports-57cb65d596-cdlwv    Failed to pull image "nginx:1.27-alpne": failed to pull and unpack image "docker.io/library/nginx:1.27-alpne": failed to resolve reference "docker.io/library/nginx:1.27-alpne": failed to do request: Head "https://registry-1.docker.io/v2/library/nginx/manifests/1.27-alpne": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+10m         Normal    Pulling             pod/reports-57cb65d596-cdlwv    Pulling image "nginx:1.27-alpne"
+10m         Normal    Started             pod/crashy-757ddb7df-xcm8l      Started container app
+10m         Normal    Created             pod/crashy-757ddb7df-xcm8l      Created container app
+10m         Warning   Failed              pod/reports-57cb65d596-wkll6    Error: ImagePullBackOff
+10m         Normal    Pulled              pod/crashy-757ddb7df-xcm8l      Container image "busybox:1.36" already present on machine
+10m         Warning   Failed              pod/reports-57cb65d596-cdlwv    Error: ImagePullBackOff
+115s        Normal    BackOff             pod/reports-57cb65d596-cdlwv    Back-off pulling image "nginx:1.27-alpne"
+113s        Normal    BackOff             pod/reports-57cb65d596-wkll6    Back-off pulling image "nginx:1.27-alpne"
+110s        Warning   BackOff             pod/crashy-757ddb7df-xcm8l      Back-off restarting failed container app in pod crashy-757ddb7df-xcm8l_ops-debug(6b4f0873-2f12-4790-86dc-2cd434a02faa)
+4s          Warning   FailedScheduling    pod/worker-ff74cfb49-8l9zj      0/3 nodes are available: 1 Insufficient memory, 1 node(s) had untolerated taint {dedicated: data}, 1 node(s) had untolerated taint {node-role.kubernetes.io/control-plane: }. preemption: 0/3 nodes are available: 1 No preemption victims found for incoming pod, 2 Preemption is not helpful for scheduling.
+========== VERIFY BACKUP ==========
+backup/etcd-snap.db: OK
+PASS: API workload reconciliation completed

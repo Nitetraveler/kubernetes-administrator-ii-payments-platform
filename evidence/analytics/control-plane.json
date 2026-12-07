@@ -1,0 +1,22 @@
+[
+  {
+    "name": "etcd-ops-control-plane",
+    "phase": "Running",
+    "ready": true
+  },
+  {
+    "name": "kube-apiserver-ops-control-plane",
+    "phase": "Running",
+    "ready": true
+  },
+  {
+    "name": "kube-controller-manager-ops-control-plane",
+    "phase": "Running",
+    "ready": true
+  },
+  {
+    "name": "kube-scheduler-ops-control-plane",
+    "phase": "Running",
+    "ready": true
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "name": "data-ledger-0",
+    "phase": "Bound",
+    "capacity": "200Mi",
+    "storageClass": "retain-local"
+  },
+  {
+    "name": "data-ledger-1",
+    "phase": "Bound",
+    "capacity": "200Mi",
+    "storageClass": "retain-local"
+  }
+]

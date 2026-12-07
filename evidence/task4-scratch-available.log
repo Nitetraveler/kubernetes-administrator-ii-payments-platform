@@ -1,0 +1,2 @@
+NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      CLAIM   STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+pvc-b8ef3002-9294-4b99-919b-414be5cc82bc   100Mi      RWO            Retain           Available           retain-local   <unset>                          5s

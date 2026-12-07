@@ -1,0 +1,1 @@
+Error from server (Forbidden): pods is forbidden: User "dana" cannot list resource "pods" in API group "" in the namespace "payments"

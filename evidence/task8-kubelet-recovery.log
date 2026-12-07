@@ -1,0 +1,7 @@
+========== VERIFY BACKUP INTEGRITY ==========
+backup/etcd-snap.db: OK
+========== VERIFY ETCD HEALTH ==========
+https://127.0.0.1:2379 is healthy: successfully committed proposal: took = 9.424814ms
+========== INSPECT KUBELET CONFIGURATIONS ==========
+PASS: ops-control-plane configuration present
+PASS: ops-worker configuration present

@@ -1,0 +1,11 @@
+Name:                   payments-quota
+Namespace:              payments
+Resource                Used    Hard
+--------                ----    ----
+limits.cpu              3       4
+limits.memory           1920Mi  4Gi
+persistentvolumeclaims  0       5
+pods                    15      15
+requests.cpu            1500m   2
+requests.memory         960Mi   2Gi
+requests.storage        0       5Gi

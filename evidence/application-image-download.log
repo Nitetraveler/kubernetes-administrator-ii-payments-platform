@@ -1,0 +1,65 @@
+1.27-alpine: Pulling from library/nginx
+39c2ddfd6010: Pulling fs layer
+f18232174bc9: Pulling fs layer
+61ca4f733c80: Pulling fs layer
+b464cfdf2a63: Pulling fs layer
+d7e507024086: Pulling fs layer
+81bd8ed7ec67: Pulling fs layer
+34a64644b756: Pulling fs layer
+197eb75867ef: Pulling fs layer
+197eb75867ef: Download complete
+61ca4f733c80: Download complete
+b464cfdf2a63: Download complete
+d7e507024086: Download complete
+81bd8ed7ec67: Download complete
+f18232174bc9: Download complete
+34a64644b756: Download complete
+2a84448aca9c: Download complete
+9261b9aff737: Download complete
+39c2ddfd6010: Download complete
+f18232174bc9: Pull complete
+61ca4f733c80: Pull complete
+b464cfdf2a63: Pull complete
+d7e507024086: Pull complete
+197eb75867ef: Pull complete
+81bd8ed7ec67: Pull complete
+34a64644b756: Pull complete
+39c2ddfd6010: Pull complete
+Digest: sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+Status: Downloaded newer image for nginx:1.27-alpine
+docker.io/library/nginx:1.27-alpine
+7.2-alpine: Pulling from library/redis
+d1851ff947af: Pulling fs layer
+7c0ab5b58d6e: Pulling fs layer
+710f3da1112f: Pulling fs layer
+9ebcd7b2727e: Pulling fs layer
+72763e7e2d5b: Pulling fs layer
+4bda9ae471e2: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Download complete
+d1851ff947af: Download complete
+7c0ab5b58d6e: Download complete
+710f3da1112f: Download complete
+9ebcd7b2727e: Download complete
+72763e7e2d5b: Download complete
+9f9d0dc07911: Download complete
+1893defbc6f3: Download complete
+4bda9ae471e2: Download complete
+710f3da1112f: Pull complete
+9ebcd7b2727e: Pull complete
+7c0ab5b58d6e: Pull complete
+4bda9ae471e2: Pull complete
+4f4fb700ef54: Pull complete
+d1851ff947af: Pull complete
+72763e7e2d5b: Pull complete
+Digest: sha256:2f66de68111e64c3927859f158f8e666066dae2b97d9f82770a6f37a5aa1c335
+Status: Downloaded newer image for redis:7.2-alpine
+docker.io/library/redis:7.2-alpine
+1.36: Pulling from library/busybox
+034d6572bf28: Pulling fs layer
+034d6572bf28: Download complete
+5108bc06b83a: Download complete
+034d6572bf28: Pull complete
+Digest: sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662
+Status: Downloaded newer image for busybox:1.36
+docker.io/library/busybox:1.36

@@ -1,0 +1,166 @@
+========== VERIFY BACKUP DOCUMENTATION ==========
+59 docs/BACKUP-STRATEGY.md
+- Timestamped and versioned snapshot objects.
+- Encryption at rest.
+- Object retention and immutability.
+- Automated checksum verification.
+- Backup failure monitoring.
+- Periodic isolated disaster-recovery exercises.
+
+## Recovery Objectives
+
+The five-minute schedule targets an RPO of five minutes
+when backups and remote transfers succeed.
+
+RTO must be established through measured recovery drills.
+
+## Security
+
+etcd snapshots can contain Kubernetes Secrets and other
+sensitive cluster data. Never publish snapshots, private
+keys, credentials or kubeconfig files to GitHub.
+
+## Implementation Scope
+
+The local CronJob and manual off-node copy are implemented
+in this laboratory. Remote MinIO replication is a proposed
+production extension, not a deployed service.
+========== VERIFY CRONJOB ==========
+NAME          SCHEDULE      TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+etcd-backup   */5 * * * *   <none>     False     0        <none>          98s
+NAME                 STATUS     COMPLETIONS   DURATION   AGE
+etcd-backup-manual   Complete   1/1           3s         98s
+========== CHECK AUTOMATIC BACKUP EXECUTION ==========
+
+2026-12-07T17:36:07Z
+========== VERIFY SNAPSHOT STATUS ==========
++----------+----------+------------+------------+
+|   HASH   | REVISION | TOTAL KEYS | TOTAL SIZE |
++----------+----------+------------+------------+
+| ce788ae0 |     6072 |       2087 |     4.5 MB |
++----------+----------+------------+------------+
+========== VERIFY BOTH OFF-NODE BACKUPS ==========
+backup/etcd-snap.db: OK
+backup/etcd-cronjob-verified.db: OK
+========== VERIFY CONTROL PLANE ==========
+NAME                                        READY   STATUS    RESTARTS      AGE
+etcd-ops-control-plane                      0/1     Pending   0             21m
+kube-apiserver-ops-control-plane            1/1     Running   0             46m
+kube-controller-manager-ops-control-plane   1/1     Running   1 (21m ago)   46m
+kube-scheduler-ops-control-plane            1/1     Running   1 (21m ago)   46m
+CONTAINER           IMAGE               CREATED             STATE               NAME                ATTEMPT             POD ID              POD
+659f973308eae       2e96e5913fc06       21 minutes ago      Running             etcd                0                   f8ec581cb1da9       etcd-ops-control-plane
+https://127.0.0.1:2379 is healthy: successfully committed proposal: took = 9.171712ms
++------------------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+|        ENDPOINT        |        ID        | VERSION | DB SIZE | IS LEADER | IS LEARNER | RAFT TERM | RAFT INDEX | RAFT APPLIED INDEX | ERRORS |
++------------------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+| https://127.0.0.1:2379 | 5320353a7d98bdee |  3.5.15 |  4.5 MB |      true |      false |         2 |       2768 |               2768 |        |
++------------------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+[+]ping ok
+[+]log ok
+[+]etcd ok
+[+]etcd-readiness ok
+[+]informer-sync ok
+[+]poststarthook/start-apiserver-admission-initializer ok
+[+]poststarthook/generic-apiserver-start-informers ok
+[+]poststarthook/priority-and-fairness-config-consumer ok
+[+]poststarthook/priority-and-fairness-filter ok
+[+]poststarthook/storage-object-count-tracker-hook ok
+[+]poststarthook/start-apiextensions-informers ok
+[+]poststarthook/start-apiextensions-controllers ok
+[+]poststarthook/crd-informer-synced ok
+[+]poststarthook/start-system-namespaces-controller ok
+[+]poststarthook/start-cluster-authentication-info-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok
+[+]poststarthook/start-legacy-token-tracking-controller ok
+[+]poststarthook/start-service-ip-repair-controllers ok
+[+]poststarthook/rbac/bootstrap-roles ok
+[+]poststarthook/scheduling/bootstrap-system-priority-classes ok
+[+]poststarthook/priority-and-fairness-config-producer ok
+[+]poststarthook/bootstrap-controller ok
+[+]poststarthook/aggregator-reload-proxy-client-cert ok
+[+]poststarthook/start-kube-aggregator-informers ok
+[+]poststarthook/apiservice-status-local-available-controller ok
+[+]poststarthook/apiservice-status-remote-available-controller ok
+[+]poststarthook/apiservice-registration-controller ok
+[+]poststarthook/apiservice-discovery-controller ok
+[+]poststarthook/kube-apiserver-autoregistration ok
+[+]autoregister-completion ok
+[+]poststarthook/apiservice-openapi-controller ok
+[+]poststarthook/apiservice-openapiv3-controller ok
+[+]shutdown ok
+readyz check passed
+
+========== VERIFY ALL NODES ==========
+NAME                STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION   CONTAINER-RUNTIME
+ops-control-plane   Ready    control-plane   47m   v1.31.0   172.18.0.4    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.18
+ops-worker          Ready    <none>          46m   v1.31.0   172.18.0.2    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.18
+ops-worker2         Ready    <none>          46m   v1.31.0   172.18.0.3    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.18
+========== VERIFY ALL WORKLOADS ==========
+NAME                        READY   STATUS    RESTARTS   AGE     IP            NODE          NOMINATED NODE   READINESS GATES
+api-7dc67bbdfd-6fgwf        1/1     Running   0          4m18s   10.244.1.43   ops-worker    <none>           <none>
+api-7dc67bbdfd-rs7fn        1/1     Running   0          4m16s   10.244.1.45   ops-worker    <none>           <none>
+api-7dc67bbdfd-sk47t        1/1     Running   0          4m17s   10.244.1.44   ops-worker    <none>           <none>
+cache-7554bf7578-ljmxz      1/1     Running   0          10m     10.244.2.9    ops-worker2   <none>           <none>
+frontend-5576b47f47-zwklb   1/1     Running   0          25m     10.244.1.34   ops-worker    <none>           <none>
+intruder-58b84dc9d6-db96t   1/1     Running   0          25m     10.244.1.35   ops-worker    <none>           <none>
+ledger-0                    1/1     Running   0          28m     10.244.1.32   ops-worker    <none>           <none>
+ledger-1                    1/1     Running   0          25m     10.244.1.33   ops-worker    <none>           <none>
+probe-744c97cdc6-tj68w      1/1     Running   0          25m     10.244.1.36   ops-worker    <none>           <none>
+NAME                       READY   STATUS    RESTARTS   AGE     IP            NODE         NOMINATED NODE   READINESS GATES
+crashy-5b69cfc95c-dqf2r    1/1     Running   0          3m41s   10.244.1.48   ops-worker   <none>           <none>
+reports-587c58bf87-fjzl8   1/1     Running   0          3m41s   10.244.1.46   ops-worker   <none>           <none>
+reports-587c58bf87-xg726   1/1     Running   0          3m39s   10.244.1.49   ops-worker   <none>           <none>
+worker-69ccf7df5f-sdztq    1/1     Running   0          3m41s   10.244.1.47   ops-worker   <none>           <none>
+========== VERIFY LEDGER DATA ==========
+2026-12-07T17:03:18Z started on ledger-0
+txn-0001 amount=42.00 EUR
+2026-12-07T17:03:56Z started on ledger-0
+2026-12-07T17:11:52Z started on ledger-0
+txn-0001 amount=42.00 EUR
+========== VERIFY PERSISTENT STORAGE ==========
+NAME            STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+data-ledger-0   Bound    pvc-5f0d0548-21b7-46af-9bb5-0b77dfe047c4   200Mi      RWO            retain-local   <unset>                 34m
+data-ledger-1   Bound    pvc-7fb19b9f-437f-48d7-953a-a7c71d92e440   200Mi      RWO            retain-local   <unset>                 34m
+NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                    STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+pvc-5f0d0548-21b7-46af-9bb5-0b77dfe047c4   200Mi      RWO            Retain           Bound    payments/data-ledger-0   retain-local   <unset>                          34m
+pvc-7fb19b9f-437f-48d7-953a-a7c71d92e440   200Mi      RWO            Retain           Bound    payments/data-ledger-1   retain-local   <unset>                          34m
+========== VERIFY NETWORK POLICIES ==========
+NAME                           POD-SELECTOR        AGE
+allow-cache-client-egress      cache-access=true   30m
+allow-cache-ingress            app=cache           30m
+allow-dns-egress               <none>              30m
+allow-frontend-egress-to-api   role=frontend       30m
+allow-frontend-to-api          app=api             30m
+default-deny-all               <none>              30m
+========== CAPTURE FINAL RESOURCE METRICS ==========
+NAME                CPU(cores)   CPU%   MEMORY(bytes)   MEMORY%   
+ops-control-plane   110m         5%     920Mi           24%       
+ops-worker          44m          2%     333Mi           8%        
+ops-worker2         17m          0%     230Mi           6%        
+NAME                        CPU(cores)   MEMORY(bytes)   
+api-7dc67bbdfd-6fgwf        0m           2Mi             
+api-7dc67bbdfd-rs7fn        0m           2Mi             
+api-7dc67bbdfd-sk47t        1m           2Mi             
+cache-7554bf7578-ljmxz      2m           3Mi             
+frontend-5576b47f47-zwklb   1m           0Mi             
+intruder-58b84dc9d6-db96t   0m           0Mi             
+ledger-0                    1m           0Mi             
+ledger-1                    0m           0Mi             
+probe-744c97cdc6-tj68w      1m           0Mi             
+NAME                       CPU(cores)   MEMORY(bytes)   
+crashy-5b69cfc95c-dqf2r    0m           0Mi             
+reports-587c58bf87-fjzl8   0m           2Mi             
+reports-587c58bf87-xg726   0m           2Mi             
+worker-69ccf7df5f-sdztq    0m           0Mi             
+========== VERIFY PROVIDER ENVIRONMENT ==========
+active
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.9Gi       241Mi        34Mi       1.9Gi       1.8Gi
+Swap:          4.0Gi       369Mi       3.6Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   17G   12G  61% /
+==============================================
+ SUPPLEMENTARY EVIDENCE COLLECTION COMPLETED
+==============================================

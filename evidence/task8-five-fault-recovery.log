@@ -1,0 +1,76 @@
+========== CAPTURE ORIGINAL FAULTS ==========
+NAME                      READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES             SELECTOR
+deployment.apps/crashy    0/1     1            0           12m   app          busybox:1.36       app=crashy
+deployment.apps/reports   0/2     2            0           12m   web          nginx:1.27-alpne   app=reports
+deployment.apps/worker    0/1     1            0           12m   w            busybox:1.36       app=worker
+
+NAME                           READY   STATUS             RESTARTS      AGE   IP            NODE         NOMINATED NODE   READINESS GATES
+pod/crashy-757ddb7df-xcm8l     0/1     CrashLoopBackOff   7 (88s ago)   12m   10.244.1.41   ops-worker   <none>           <none>
+pod/reports-57cb65d596-cdlwv   0/1     ImagePullBackOff   0             12m   10.244.1.40   ops-worker   <none>           <none>
+pod/reports-57cb65d596-wkll6   0/1     ImagePullBackOff   0             12m   10.244.1.42   ops-worker   <none>           <none>
+pod/worker-ff74cfb49-8l9zj     0/1     Pending            0             12m   <none>        <none>       <none>           <none>
+
+NAME              TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE   SELECTOR
+service/reports   ClusterIP   10.96.234.104   <none>        80/TCP    12m   app=report
+NAME      ENDPOINTS   AGE
+reports   <none>      12m
+{"app":"report"}
+booting reports worker...
+FATAL: APP_MODE not set
+========== FAULT 1: VERIFY KUBELET REPAIR ==========
+active
+node/ops-worker2 condition met
+PASS: Fault 1 repaired
+========== FAULT 2: FIX IMAGE TAG ==========
+deployment.apps/reports image updated
+PASS: Fault 2 repaired
+========== FAULT 3: FIX SERVICE SELECTOR ==========
+service/reports patched
+PASS: Fault 3 repaired
+========== FAULT 4: FIX MEMORY REQUEST ==========
+deployment.apps/worker resource requirements updated
+PASS: Fault 4 repaired
+========== FAULT 5: FIX APPLICATION CONFIG ==========
+deployment.apps/crashy env updated
+PASS: Fault 5 repaired
+========== WAIT FOR ALL DEPLOYMENTS ==========
+Waiting for deployment "reports" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "reports" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "reports" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "reports" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "reports" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "reports" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "reports" rollout to finish: 1 old replicas are pending termination...
+deployment "reports" successfully rolled out
+deployment "worker" successfully rolled out
+deployment "crashy" successfully rolled out
+========== VERIFY REPORTS ENDPOINTS ==========
+NAME      ENDPOINTS                       AGE
+reports   10.244.1.46:80,10.244.1.49:80   12m
+true
+========== VERIFY CRASHY APPLICATION ==========
+running in mode prod
+========== VERIFY REPORTS HTTP SERVICE ==========
+<title>Welcome to nginx!</title>
+========== VERIFY CACHE PLACEMENT ==========
+NAME                     READY   STATUS    RESTARTS   AGE    IP           NODE          NOMINATED NODE   READINESS GATES
+cache-7554bf7578-ljmxz   1/1     Running   0          7m2s   10.244.2.9   ops-worker2   <none>           <none>
+========== VERIFY ALL DEPLOYMENTS ==========
+NAME      READY   UP-TO-DATE   AVAILABLE   AGE
+crashy    1/1     1            1           12m
+reports   2/2     2            2           12m
+worker    1/1     1            1           12m
+NAME                       READY   STATUS    RESTARTS   AGE   IP            NODE         NOMINATED NODE   READINESS GATES
+crashy-5b69cfc95c-dqf2r    1/1     Running   0          5s    10.244.1.48   ops-worker   <none>           <none>
+reports-587c58bf87-fjzl8   1/1     Running   0          5s    10.244.1.46   ops-worker   <none>           <none>
+reports-587c58bf87-xg726   1/1     Running   0          3s    10.244.1.49   ops-worker   <none>           <none>
+worker-69ccf7df5f-sdztq    1/1     Running   0          5s    10.244.1.47   ops-worker   <none>           <none>
+NAME                STATUS   ROLES           AGE   VERSION
+ops-control-plane   Ready    control-plane   43m   v1.31.0
+ops-worker          Ready    <none>          43m   v1.31.0
+ops-worker2         Ready    <none>          43m   v1.31.0
+==============================================
+ PASS: ALL FIVE FAULTS REPAIRED
+ PASS: ALL THREE DEPLOYMENTS AVAILABLE
+ PASS: REPORTS HTTP SERVICE OPERATIONAL
+==============================================

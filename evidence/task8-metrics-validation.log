@@ -1,0 +1,90 @@
+========== DOWNLOAD METRICS-SERVER ==========
+v0.7.2: Pulling from metrics-server/metrics-server
+c530a5b08991: Pulling fs layer
+33e068de2649: Pulling fs layer
+f531499c6b73: Pulling fs layer
+e8d9a567199d: Pulling fs layer
+058cf3d8c2ba: Pulling fs layer
+4aa0ea1413d3: Pulling fs layer
+b6824ed73363: Pulling fs layer
+7c12895b777b: Pulling fs layer
+5664b15f108b: Pulling fs layer
+27be814a09eb: Pulling fs layer
+da7816fa955e: Pulling fs layer
+9aee425378d2: Pulling fs layer
+33e068de2649: Download complete
+e8d9a567199d: Download complete
+058cf3d8c2ba: Download complete
+b6824ed73363: Download complete
+f531499c6b73: Download complete
+f531499c6b73: Pull complete
+7c12895b777b: Download complete
+4aa0ea1413d3: Download complete
+27be814a09eb: Download complete
+5664b15f108b: Download complete
+da7816fa955e: Download complete
+9aee425378d2: Download complete
+e8d9a567199d: Pull complete
+c530a5b08991: Download complete
+33e068de2649: Pull complete
+058cf3d8c2ba: Pull complete
+b6824ed73363: Pull complete
+7c12895b777b: Pull complete
+4aa0ea1413d3: Pull complete
+27be814a09eb: Pull complete
+5664b15f108b: Pull complete
+da7816fa955e: Pull complete
+9aee425378d2: Pull complete
+c530a5b08991: Pull complete
+Digest: sha256:ffcb2bf004d6aa0a17d90e0247cf94f2865c8901dcab4427034c341951c239f9
+Status: Downloaded newer image for registry.k8s.io/metrics-server/metrics-server:v0.7.2
+registry.k8s.io/metrics-server/metrics-server:v0.7.2
+========== OFFLINE IMAGE IMPORT ==========
+unpacking registry.k8s.io/metrics-server/metrics-server:v0.7.2 (sha256:78e46b57096ec75e302fbc853e36359555df5c827bb009ecfe66f97474cc2a5a)...done
+PASS: Metrics image available on ops-control-plane
+unpacking registry.k8s.io/metrics-server/metrics-server:v0.7.2 (sha256:78e46b57096ec75e302fbc853e36359555df5c827bb009ecfe66f97474cc2a5a)...done
+PASS: Metrics image available on ops-worker
+unpacking registry.k8s.io/metrics-server/metrics-server:v0.7.2 (sha256:78e46b57096ec75e302fbc853e36359555df5c827bb009ecfe66f97474cc2a5a)...done
+PASS: Metrics image available on ops-worker2
+========== INSTALL METRICS-SERVER ==========
+serviceaccount/metrics-server created
+clusterrole.rbac.authorization.k8s.io/system:aggregated-metrics-reader created
+clusterrole.rbac.authorization.k8s.io/system:metrics-server created
+rolebinding.rbac.authorization.k8s.io/metrics-server-auth-reader created
+clusterrolebinding.rbac.authorization.k8s.io/metrics-server:system:auth-delegator created
+clusterrolebinding.rbac.authorization.k8s.io/system:metrics-server created
+service/metrics-server created
+deployment.apps/metrics-server created
+apiservice.apiregistration.k8s.io/v1beta1.metrics.k8s.io created
+deployment.apps/metrics-server patched
+Waiting for deployment "metrics-server" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "metrics-server" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "metrics-server" rollout to finish: 1 old replicas are pending termination...
+deployment "metrics-server" successfully rolled out
+========== WAIT FOR METRICS API ==========
+apiservice.apiregistration.k8s.io/v1beta1.metrics.k8s.io condition met
+========== VERIFY LIVE NODE METRICS ==========
+NAME                CPU(cores)   CPU%   MEMORY(bytes)   MEMORY%   
+ops-control-plane   92m          4%     891Mi           23%       
+ops-worker          346m         17%    342Mi           8%        
+ops-worker2         20m          1%     232Mi           6%        
+========== VERIFY PAYMENTS METRICS ==========
+NAME                        CPU(cores)   MEMORY(bytes)   
+cache-7554bf7578-ljmxz      2m           3Mi             
+api-7dc67bbdfd-sk47t        0m           2Mi             
+api-7dc67bbdfd-rs7fn        0m           2Mi             
+api-7dc67bbdfd-6fgwf        0m           2Mi             
+probe-744c97cdc6-tj68w      0m           0Mi             
+ledger-1                    0m           0Mi             
+intruder-58b84dc9d6-db96t   0m           0Mi             
+========== VERIFY REPORTING METRICS ==========
+NAME                       CPU(cores)   MEMORY(bytes)   
+reports-587c58bf87-xg726   0m           2Mi             
+crashy-5b69cfc95c-dqf2r    0m           0Mi             
+worker-69ccf7df5f-sdztq    0m           0Mi             
+========== VERIFY PROVIDER SERVICE ==========
+active
+==============================================
+ PASS: METRICS-SERVER OPERATIONAL
+ PASS: LIVE RESOURCE OBSERVABILITY
+==============================================

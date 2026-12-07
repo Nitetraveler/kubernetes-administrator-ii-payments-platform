@@ -1,0 +1,113 @@
+Name:             reports-57cb65d596-cdlwv
+Namespace:        ops-debug
+Priority:         0
+Service Account:  default
+Node:             ops-worker/172.18.0.2
+Start Time:       Mon, 07 Dec 2026 17:21:25 +0000
+Labels:           app=reports
+                  pod-template-hash=57cb65d596
+Annotations:      <none>
+Status:           Pending
+IP:               10.244.1.40
+IPs:
+  IP:           10.244.1.40
+Controlled By:  ReplicaSet/reports-57cb65d596
+Containers:
+  web:
+    Container ID:   
+    Image:          nginx:1.27-alpne
+    Image ID:       
+    Port:           80/TCP
+    Host Port:      0/TCP
+    State:          Waiting
+      Reason:       ErrImagePull
+    Ready:          False
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-c28df (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-c28df:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    ConfigMapOptional:       <nil>
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                From               Message
+  ----     ------     ----               ----               -------
+  Normal   Scheduled  61s                default-scheduler  Successfully assigned ops-debug/reports-57cb65d596-cdlwv to ops-worker
+  Normal   Pulling    20s (x3 over 59s)  kubelet            Pulling image "nginx:1.27-alpne"
+  Warning  Failed     20s (x3 over 59s)  kubelet            Failed to pull image "nginx:1.27-alpne": failed to pull and unpack image "docker.io/library/nginx:1.27-alpne": failed to resolve reference "docker.io/library/nginx:1.27-alpne": failed to do request: Head "https://registry-1.docker.io/v2/library/nginx/manifests/1.27-alpne": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+  Warning  Failed     20s (x3 over 59s)  kubelet            Error: ErrImagePull
+  Normal   BackOff    5s (x3 over 59s)   kubelet            Back-off pulling image "nginx:1.27-alpne"
+  Warning  Failed     5s (x3 over 59s)   kubelet            Error: ImagePullBackOff
+
+
+Name:             reports-57cb65d596-wkll6
+Namespace:        ops-debug
+Priority:         0
+Service Account:  default
+Node:             ops-worker/172.18.0.2
+Start Time:       Mon, 07 Dec 2026 17:21:25 +0000
+Labels:           app=reports
+                  pod-template-hash=57cb65d596
+Annotations:      <none>
+Status:           Pending
+IP:               10.244.1.42
+IPs:
+  IP:           10.244.1.42
+Controlled By:  ReplicaSet/reports-57cb65d596
+Containers:
+  web:
+    Container ID:   
+    Image:          nginx:1.27-alpne
+    Image ID:       
+    Port:           80/TCP
+    Host Port:      0/TCP
+    State:          Waiting
+      Reason:       ErrImagePull
+    Ready:          False
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-j6dz7 (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-j6dz7:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    ConfigMapOptional:       <nil>
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason       Age                From               Message
+  ----     ------       ----               ----               -------
+  Normal   Scheduled    61s                default-scheduler  Successfully assigned ops-debug/reports-57cb65d596-wkll6 to ops-worker
+  Warning  FailedMount  60s                kubelet            MountVolume.SetUp failed for volume "kube-api-access-j6dz7" : failed to sync configmap cache: timed out waiting for the condition
+  Normal   Pulling      23s (x3 over 59s)  kubelet            Pulling image "nginx:1.27-alpne"
+  Warning  Failed       23s (x3 over 59s)  kubelet            Failed to pull image "nginx:1.27-alpne": failed to pull and unpack image "docker.io/library/nginx:1.27-alpne": failed to resolve reference "docker.io/library/nginx:1.27-alpne": failed to do request: Head "https://registry-1.docker.io/v2/library/nginx/manifests/1.27-alpne": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+  Warning  Failed       23s (x3 over 59s)  kubelet            Error: ErrImagePull
+  Normal   BackOff      12s (x3 over 58s)  kubelet            Back-off pulling image "nginx:1.27-alpne"
+  Warning  Failed       12s (x3 over 58s)  kubelet            Error: ImagePullBackOff

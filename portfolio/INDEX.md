@@ -1,0 +1,36 @@
+# Engineering Portfolio
+
+Author: Tariq Hussain
+
+Thirty engineering graphics generated from laboratory measurements, verified outcomes and configuration designs.
+
+- [01-cluster-topology](architecture/01-cluster-topology.png)
+- [02-control-plane](architecture/02-control-plane.png)
+- [03-workload-placement](architecture/03-workload-placement.png)
+- [04-namespace-distribution](architecture/04-namespace-distribution.png)
+- [05-application-inventory](architecture/05-application-inventory.png)
+- [06-rbac-matrix](security/06-rbac-matrix.png)
+- [07-certificate-authentication](security/07-certificate-authentication.png)
+- [08-service-account-access](security/08-service-account-access.png)
+- [09-security-acceptance](security/09-security-acceptance.png)
+- [10-resource-quota](governance/10-resource-quota.png)
+- [11-limitrange-defaults](governance/11-limitrange-defaults.png)
+- [12-cache-node-affinity](governance/12-cache-node-affinity.png)
+- [13-quota-enforcement](governance/13-quota-enforcement.png)
+- [14-persistent-volume-capacity](storage/14-persistent-volume-capacity.png)
+- [15-ledger-persistence](storage/15-ledger-persistence.png)
+- [16-ledger-durability](storage/16-ledger-durability.png)
+- [17-retain-reclaim-lifecycle](storage/17-retain-reclaim-lifecycle.png)
+- [18-service-architecture](networking/18-service-architecture.png)
+- [19-connectivity-matrix](networking/19-connectivity-matrix.png)
+- [20-network-policy-inventory](networking/20-network-policy-inventory.png)
+- [21-network-defense](networking/21-network-defense.png)
+- [22-etcd-disaster-recovery](recovery/22-etcd-disaster-recovery.png)
+- [23-snapshot-comparison](recovery/23-snapshot-comparison.png)
+- [24-automated-backup-performance](recovery/24-automated-backup-performance.png)
+- [25-five-fault-recovery](recovery/25-five-fault-recovery.png)
+- [26-node-cpu-consumption](analytics/26-node-cpu-consumption.png)
+- [27-node-memory-consumption](analytics/27-node-memory-consumption.png)
+- [28-application-health](analytics/28-application-health.png)
+- [29-validation-results](analytics/29-validation-results.png)
+- [30-executive-summary](analytics/30-executive-summary.png)

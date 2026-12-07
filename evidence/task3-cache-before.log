@@ -1,0 +1,2 @@
+NAME                     READY   STATUS    RESTARTS   AGE   IP           NODE         NOMINATED NODE   READINESS GATES
+cache-5558bf4f99-xg9t6   1/1     Running   0          2s    10.244.1.7   ops-worker   <none>           <none>

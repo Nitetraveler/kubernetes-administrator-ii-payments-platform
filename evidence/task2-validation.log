@@ -1,0 +1,64 @@
+========== CREATE PAYMENTS NAMESPACE ==========
+namespace/payments created
+========== GENERATE DANA CERTIFICATE REQUEST ==========
+subject=CN = dana, O = ops-team
+certificatesigningrequest.certificates.k8s.io/dana created
+NAME   AGE   SIGNERNAME                            REQUESTOR          REQUESTEDDURATION   CONDITION
+dana   0s    kubernetes.io/kube-apiserver-client   kubernetes-admin   24h                 Pending
+========== APPROVE CERTIFICATE ==========
+certificatesigningrequest.certificates.k8s.io/dana approved
+subject=O = ops-team, CN = dana
+issuer=CN = kubernetes
+notAfter=Dec  8 16:54:47 2026 GMT
+========== CONFIGURE DANA CONTEXT ==========
+User "dana" set.
+Context "dana@ops" created.
+ATTRIBUTE   VALUE
+Username    dana
+Groups      [ops-team system:authenticated]
+========== VERIFY DEFAULT DENIAL ==========
+Error from server (Forbidden): pods is forbidden: User "dana" cannot list resource "pods" in API group "" in the namespace "payments"
+PASS: Authentication without authorization verified
+========== CREATE DANA RBAC ==========
+role.rbac.authorization.k8s.io/deployer created
+rolebinding.rbac.authorization.k8s.io/deployer-dana created
+========== CREATE GROUP-BASED NODE ACCESS ==========
+clusterrole.rbac.authorization.k8s.io/node-viewer created
+clusterrolebinding.rbac.authorization.k8s.io/ops-team-node-viewer created
+========== CREATE CI SERVICE ACCOUNT ==========
+serviceaccount/ci-bot created
+role.rbac.authorization.k8s.io/pod-reader created
+rolebinding.rbac.authorization.k8s.io/ci-bot-pod-reader created
+========== VERIFY DIRECT API AUTHENTICATION ==========
+PodList
+PASS: CI service account can list pods
+403
+secrets is forbidden: User "system:serviceaccount:payments:ci-bot" cannot list resource "secrets" in API group "" in the namespace "payments"
+PASS: CI service account denied secrets
+========== ASSERT RBAC PERMISSIONS ==========
+--context dana@ops auth can-i create deployments -n payments           yes
+--context dana@ops auth can-i patch deployments --subresource=scale -n payments yes
+--context dana@ops auth can-i delete pods -n payments                  no
+--context dana@ops auth can-i list secrets -n payments                 no
+--context dana@ops auth can-i get pods --subresource=log -n payments   yes
+--context dana@ops auth can-i create deployments -n default            no
+--context dana@ops auth can-i list nodes                               yes
+auth can-i list pods -n payments --as=system:serviceaccount:payments:ci-bot yes
+auth can-i delete pods -n payments --as=system:serviceaccount:payments:ci-bot no
+auth can-i list secrets -n payments --as=system:serviceaccount:payments:ci-bot no
+========== VERIFY ACTUAL DANA ACCESS ==========
+NAME                STATUS   ROLES           AGE     VERSION
+ops-control-plane   Ready    control-plane   9m10s   v1.31.0
+ops-worker          Ready    <none>          8m54s   v1.31.0
+ops-worker2         Ready    <none>          8m54s   v1.31.0
+No resources found in payments namespace.
+========== VERIFY ADMIN CONTEXT PRESERVED ==========
+========== VERIFY PRIVATE KEY PERMISSIONS ==========
+==============================================
+ TASK 2: TECHNICAL ACCEPTANCE PASS
+ CERTIFICATE AUTHENTICATION VERIFIED
+ ALL 10 RBAC ASSERTIONS PASSED
+ CI API ACCESS VERIFIED
+ LEAST PRIVILEGE ENFORCED
+ ADMIN CONTEXT PRESERVED
+==============================================

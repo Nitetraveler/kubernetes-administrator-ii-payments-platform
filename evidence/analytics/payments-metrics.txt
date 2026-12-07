@@ -1,0 +1,10 @@
+NAME                        CPU(cores)   MEMORY(bytes)   
+api-7dc67bbdfd-6fgwf        0m           2Mi             
+api-7dc67bbdfd-rs7fn        0m           2Mi             
+api-7dc67bbdfd-sk47t        0m           2Mi             
+cache-7554bf7578-ljmxz      2m           3Mi             
+frontend-5576b47f47-zwklb   0m           0Mi             
+intruder-58b84dc9d6-db96t   0m           0Mi             
+ledger-0                    0m           0Mi             
+ledger-1                    0m           0Mi             
+probe-744c97cdc6-tj68w      0m           0Mi             

@@ -1,0 +1,27 @@
+LAST SEEN   TYPE      REASON              OBJECT                          MESSAGE
+61s         Warning   FailedScheduling    pod/worker-ff74cfb49-8l9zj      0/3 nodes are available: 1 Insufficient memory, 1 node(s) had untolerated taint {dedicated: data}, 1 node(s) had untolerated taint {node-role.kubernetes.io/control-plane: }. preemption: 0/3 nodes are available: 1 No preemption victims found for incoming pod, 2 Preemption is not helpful for scheduling.
+61s         Normal    SuccessfulCreate    replicaset/reports-57cb65d596   Created pod: reports-57cb65d596-wkll6
+61s         Normal    ScalingReplicaSet   deployment/reports              Scaled up replica set reports-57cb65d596 to 2
+61s         Normal    Scheduled           pod/crashy-757ddb7df-xcm8l      Successfully assigned ops-debug/crashy-757ddb7df-xcm8l to ops-worker
+61s         Normal    ScalingReplicaSet   deployment/worker               Scaled up replica set worker-ff74cfb49 to 1
+61s         Normal    SuccessfulCreate    replicaset/crashy-757ddb7df     Created pod: crashy-757ddb7df-xcm8l
+61s         Normal    ScalingReplicaSet   deployment/crashy               Scaled up replica set crashy-757ddb7df to 1
+61s         Normal    Scheduled           pod/reports-57cb65d596-cdlwv    Successfully assigned ops-debug/reports-57cb65d596-cdlwv to ops-worker
+61s         Normal    SuccessfulCreate    replicaset/reports-57cb65d596   Created pod: reports-57cb65d596-cdlwv
+61s         Normal    Scheduled           pod/reports-57cb65d596-wkll6    Successfully assigned ops-debug/reports-57cb65d596-wkll6 to ops-worker
+61s         Normal    SuccessfulCreate    replicaset/worker-ff74cfb49     Created pod: worker-ff74cfb49-8l9zj
+60s         Warning   FailedMount         pod/reports-57cb65d596-wkll6    MountVolume.SetUp failed for volume "kube-api-access-j6dz7" : failed to sync configmap cache: timed out waiting for the condition
+23s         Normal    Pulling             pod/reports-57cb65d596-wkll6    Pulling image "nginx:1.27-alpne"
+23s         Warning   Failed              pod/reports-57cb65d596-wkll6    Failed to pull image "nginx:1.27-alpne": failed to pull and unpack image "docker.io/library/nginx:1.27-alpne": failed to resolve reference "docker.io/library/nginx:1.27-alpne": failed to do request: Head "https://registry-1.docker.io/v2/library/nginx/manifests/1.27-alpne": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+23s         Warning   Failed              pod/reports-57cb65d596-wkll6    Error: ErrImagePull
+20s         Warning   Failed              pod/reports-57cb65d596-cdlwv    Error: ErrImagePull
+20s         Warning   Failed              pod/reports-57cb65d596-cdlwv    Failed to pull image "nginx:1.27-alpne": failed to pull and unpack image "docker.io/library/nginx:1.27-alpne": failed to resolve reference "docker.io/library/nginx:1.27-alpne": failed to do request: Head "https://registry-1.docker.io/v2/library/nginx/manifests/1.27-alpne": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+20s         Normal    Pulling             pod/reports-57cb65d596-cdlwv    Pulling image "nginx:1.27-alpne"
+18s         Normal    Started             pod/crashy-757ddb7df-xcm8l      Started container app
+18s         Normal    Created             pod/crashy-757ddb7df-xcm8l      Created container app
+18s         Normal    Pulled              pod/crashy-757ddb7df-xcm8l      Container image "busybox:1.36" already present on machine
+12s         Normal    BackOff             pod/reports-57cb65d596-wkll6    Back-off pulling image "nginx:1.27-alpne"
+12s         Warning   Failed              pod/reports-57cb65d596-wkll6    Error: ImagePullBackOff
+6s          Warning   BackOff             pod/crashy-757ddb7df-xcm8l      Back-off restarting failed container app in pod crashy-757ddb7df-xcm8l_ops-debug(6b4f0873-2f12-4790-86dc-2cd434a02faa)
+5s          Warning   Failed              pod/reports-57cb65d596-cdlwv    Error: ImagePullBackOff
+5s          Normal    BackOff             pod/reports-57cb65d596-cdlwv    Back-off pulling image "nginx:1.27-alpne"

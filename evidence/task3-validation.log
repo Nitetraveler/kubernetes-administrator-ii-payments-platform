@@ -1,0 +1,173 @@
+========== CREATE RESOURCE GOVERNANCE ==========
+limitrange/payments-defaults created
+resourcequota/payments-quota created
+Name:                   payments-quota
+Namespace:              payments
+Resource                Used  Hard
+--------                ----  ----
+limits.cpu              0     4
+limits.memory           0     4Gi
+persistentvolumeclaims  0     5
+pods                    0     15
+requests.cpu            0     2
+requests.memory         0     2Gi
+requests.storage        0     5Gi
+========== LABEL AND TAINT NODES ==========
+node/ops-worker labeled
+node/ops-worker2 labeled
+node/ops-worker2 modified
+NAME                STATUS   ROLES           AGE   VERSION   TIER
+ops-control-plane   Ready    control-plane   10m   v1.31.0   
+ops-worker          Ready    <none>          10m   v1.31.0   general
+ops-worker2         Ready    <none>          10m   v1.31.0   data
+Taints:             dedicated=data:NoSchedule
+Unschedulable:      false
+========== CREATE API DEPLOYMENT ==========
+========== DEPLOY API AS DANA ==========
+deployment.apps/api created
+Waiting for deployment "api" rollout to finish: 0 out of 3 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 0 of 3 updated replicas are available...
+Waiting for deployment "api" rollout to finish: 1 of 3 updated replicas are available...
+Waiting for deployment "api" rollout to finish: 2 of 3 updated replicas are available...
+deployment "api" successfully rolled out
+NAME                   READY   STATUS    RESTARTS   AGE   IP           NODE         NOMINATED NODE   READINESS GATES
+api-596fdbd79d-5j6nd   1/1     Running   0          3s    10.244.1.4   ops-worker   <none>           <none>
+api-596fdbd79d-dwkrf   1/1     Running   0          3s    10.244.1.5   ops-worker   <none>           <none>
+api-596fdbd79d-r8lj9   1/1     Running   0          3s    10.244.1.6   ops-worker   <none>           <none>
+========== VERIFY API PLACEMENT ==========
+true
+========== VERIFY LIMITRANGE INJECTION ==========
+{
+  "limits": {
+    "cpu": "200m",
+    "memory": "128Mi"
+  },
+  "requests": {
+    "cpu": "100m",
+    "memory": "64Mi"
+  }
+}
+{
+  "limits": {
+    "cpu": "200m",
+    "memory": "128Mi"
+  },
+  "requests": {
+    "cpu": "100m",
+    "memory": "64Mi"
+  }
+}
+{
+  "limits": {
+    "cpu": "200m",
+    "memory": "128Mi"
+  },
+  "requests": {
+    "cpu": "100m",
+    "memory": "64Mi"
+  }
+}
+true
+PASS: API placement and resource injection verified
+========== CREATE INITIAL CACHE DEPLOYMENT ==========
+deployment.apps/cache created
+Waiting for deployment "cache" rollout to finish: 0 of 1 updated replicas are available...
+deployment "cache" successfully rolled out
+========== OBSERVE INCORRECT CACHE PLACEMENT ==========
+NAME                     READY   STATUS    RESTARTS   AGE   IP           NODE         NOMINATED NODE   READINESS GATES
+cache-5558bf4f99-xg9t6   1/1     Running   0          2s    10.244.1.7   ops-worker   <none>           <none>
+PASS: Initial scheduling problem reproduced
+========== ADD TOLERATION AND REQUIRED AFFINITY ==========
+deployment.apps/cache configured
+Waiting for deployment "cache" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "cache" rollout to finish: 1 old replicas are pending termination...
+deployment "cache" successfully rolled out
+========== VERIFY CORRECT CACHE PLACEMENT ==========
+NAME                     READY   STATUS        RESTARTS   AGE   IP           NODE          NOMINATED NODE   READINESS GATES
+cache-5558bf4f99-xg9t6   1/1     Terminating   0          4s    10.244.1.7   ops-worker    <none>           <none>
+cache-7554bf7578-nklzb   1/1     Running       0          2s    10.244.2.2   ops-worker2   <none>           <none>
+true
+PASS: Cache migrated to dedicated data node
+========== VERIFY REDIS FUNCTIONALITY ==========
+E1207 17:01:13.624079   43380 websocket.go:296] Unknown stream id 1, discarding message
+PONG
+========== DELIBERATE RESOURCE QUOTA VIOLATION ==========
+deployment.apps/api scaled
+========== WAIT FOR QUOTA REJECTION ==========
+No resources found in payments namespace.
+LAST SEEN   TYPE      REASON         OBJECT                      MESSAGE
+2s          Warning   FailedCreate   replicaset/api-596fdbd79d   Error creating: pods "api-596fdbd79d-l9r6g" is forbidden: exceeded quota: payments-quota, requested: pods=1, used: pods=15, limited: pods=15
+2s          Warning   FailedCreate   replicaset/api-596fdbd79d   Error creating: pods "api-596fdbd79d-28glf" is forbidden: exceeded quota: payments-quota, requested: pods=1, used: pods=15, limited: pods=15
+2s          Warning   FailedCreate   replicaset/api-596fdbd79d   Error creating: pods "api-596fdbd79d-g7z6t" is forbidden: exceeded quota: payments-quota, requested: pods=1, used: pods=15, limited: pods=15
+2s          Warning   FailedCreate   replicaset/api-596fdbd79d   Error creating: pods "api-596fdbd79d-8kfsd" is forbidden: exceeded quota: payments-quota, requested: pods=1, used: pods=15, limited: pods=15
+2s          Warning   FailedCreate   replicaset/api-596fdbd79d   Error creating: pods "api-596fdbd79d-jgrxc" is forbidden: exceeded quota: payments-quota, requested: pods=1, used: pods=15, limited: pods=15
+2s          Warning   FailedCreate   replicaset/api-596fdbd79d   Error creating: pods "api-596fdbd79d-6t9m5" is forbidden: exceeded quota: payments-quota, requested: pods=1, used: pods=15, limited: pods=15
+2s          Warning   FailedCreate   replicaset/api-596fdbd79d   Error creating: pods "api-596fdbd79d-4r7xq" is forbidden: exceeded quota: payments-quota, requested: pods=1, used: pods=15, limited: pods=15
+2s          Warning   FailedCreate   replicaset/api-596fdbd79d   Error creating: pods "api-596fdbd79d-9tm5b" is forbidden: exceeded quota: payments-quota, requested: pods=1, used: pods=15, limited: pods=15
+========== CAPTURE QUOTA SATURATION ==========
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+api    3/20    17           3           10s
+Name:                   payments-quota
+Namespace:              payments
+Resource                Used    Hard
+--------                ----    ----
+limits.cpu              3       4
+limits.memory           1920Mi  4Gi
+persistentvolumeclaims  0       5
+pods                    15      15
+requests.cpu            1500m   2
+requests.memory         960Mi   2Gi
+requests.storage        0       5Gi
+true
+PASS: Resource quota prevented excess pod creation
+========== RESTORE API TO THREE REPLICAS ==========
+deployment.apps/api scaled
+Waiting for deployment "api" rollout to finish: 3 of 17 updated replicas are available...
+Waiting for deployment "api" rollout to finish: 3 of 17 updated replicas are available...
+Waiting for deployment "api" rollout to finish: 3 of 17 updated replicas are available...
+deployment "api" successfully rolled out
+========== WAIT FOR QUOTA RECOVERY ==========
+========== FINAL TASK 3 VALIDATION ==========
+NAME                           CREATED AT
+limitrange/payments-defaults   2026-12-07T17:01:05Z
+
+NAME                           AGE   REQUEST                                                                                                              LIMIT
+resourcequota/payments-quota   49s   persistentvolumeclaims: 0/5, pods: 4/15, requests.cpu: 400m/2, requests.memory: 256Mi/2Gi, requests.storage: 0/5Gi   limits.cpu: 800m/4, limits.memory: 512Mi/4Gi
+dedicated=data:NoSchedule
+true
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES              SELECTOR
+deployment.apps/api     3/3     3            3           49s   web          nginx:1.27-alpine   app=api
+deployment.apps/cache   1/1     1            1           46s   redis        redis:7.2-alpine    app=cache
+
+NAME                         READY   STATUS    RESTARTS   AGE   IP           NODE          NOMINATED NODE   READINESS GATES
+pod/api-596fdbd79d-5j6nd     1/1     Running   0          49s   10.244.1.4   ops-worker    <none>           <none>
+pod/api-596fdbd79d-dwkrf     1/1     Running   0          49s   10.244.1.5   ops-worker    <none>           <none>
+pod/api-596fdbd79d-r8lj9     1/1     Running   0          49s   10.244.1.6   ops-worker    <none>           <none>
+pod/cache-7554bf7578-nklzb   1/1     Running   0          44s   10.244.2.2   ops-worker2   <none>           <none>
+Name:                   payments-quota
+Namespace:              payments
+Resource                Used   Hard
+--------                ----   ----
+limits.cpu              800m   4
+limits.memory           512Mi  4Gi
+persistentvolumeclaims  0      5
+pods                    4      15
+requests.cpu            400m   2
+requests.memory         256Mi  2Gi
+requests.storage        0      5Gi
+========== VERIFY RESOURCE HEALTH ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.8Gi       288Mi        32Mi       1.9Gi       1.9Gi
+Swap:          4.0Gi       276Mi       3.7Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   17G   12G  59% /
+========== VERIFY PROVIDER SERVICE ==========
+active
+==============================================
+ TASK 3: TECHNICAL ACCEPTANCE PASS
+ LIMITRANGE DEFAULTS VERIFIED
+ RESOURCE QUOTA ENFORCEMENT VERIFIED
+ DANA API DEPLOYMENT VERIFIED
+ CACHE NODE AFFINITY VERIFIED
+ THREE API REPLICAS RESTORED
+==============================================

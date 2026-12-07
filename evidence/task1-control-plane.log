@@ -1,0 +1,107 @@
+========== KUBECONFIG CONTEXTS ==========
+CURRENT   NAME       CLUSTER    AUTHINFO   NAMESPACE
+*         kind-ops   kind-ops   kind-ops   
+========== KUBERNETES NODES ==========
+NAME                STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION   CONTAINER-RUNTIME
+ops-control-plane   Ready    control-plane   71s   v1.31.0   172.18.0.4    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.18
+ops-worker          Ready    <none>          55s   v1.31.0   172.18.0.2    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.18
+ops-worker2         Ready    <none>          55s   v1.31.0   172.18.0.3    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.18
+========== SYSTEM PODS ==========
+NAME                                        READY   STATUS    RESTARTS   AGE   IP           NODE                NOMINATED NODE   READINESS GATES
+coredns-6f6b679f8f-2vp4g                    1/1     Running   0          61s   10.244.0.4   ops-control-plane   <none>           <none>
+coredns-6f6b679f8f-tztzg                    1/1     Running   0          61s   10.244.0.3   ops-control-plane   <none>           <none>
+etcd-ops-control-plane                      1/1     Running   0          67s   172.18.0.4   ops-control-plane   <none>           <none>
+kindnet-8xvwg                               1/1     Running   0          55s   172.18.0.3   ops-worker2         <none>           <none>
+kindnet-cnn6c                               1/1     Running   0          55s   172.18.0.2   ops-worker          <none>           <none>
+kindnet-t4744                               1/1     Running   0          61s   172.18.0.4   ops-control-plane   <none>           <none>
+kube-apiserver-ops-control-plane            1/1     Running   0          67s   172.18.0.4   ops-control-plane   <none>           <none>
+kube-controller-manager-ops-control-plane   1/1     Running   0          67s   172.18.0.4   ops-control-plane   <none>           <none>
+kube-proxy-d7d4l                            1/1     Running   0          55s   172.18.0.2   ops-worker          <none>           <none>
+kube-proxy-fkn5n                            1/1     Running   0          55s   172.18.0.3   ops-worker2         <none>           <none>
+kube-proxy-z8qch                            1/1     Running   0          61s   172.18.0.4   ops-control-plane   <none>           <none>
+kube-scheduler-ops-control-plane            1/1     Running   0          67s   172.18.0.4   ops-control-plane   <none>           <none>
+========== DOCKER NODE CONTAINERS ==========
+ops-worker2	kindest/node:v1.31.0
+ops-worker	kindest/node:v1.31.0
+ops-control-plane	kindest/node:v1.31.0
+========== STATIC CONTROL-PLANE MANIFESTS ==========
+total 24
+-rw------- 1 root root 2545 Dec  7 16:50 etcd.yaml
+-rw------- 1 root root 5081 Dec  7 16:50 kube-apiserver.yaml
+-rw------- 1 root root 4612 Dec  7 16:50 kube-controller-manager.yaml
+-rw------- 1 root root 2648 Dec  7 16:50 kube-scheduler.yaml
+========== CONTROL-PLANE CONTAINERS ==========
+CONTAINER           IMAGE               CREATED              STATE               NAME                      ATTEMPT             POD ID              POD
+dc81d10edfcd6       cbb01a7bd410d       41 seconds ago       Running             coredns                   0                   1784c1bcdb1df       coredns-6f6b679f8f-tztzg
+7c9a6ff344107       cbb01a7bd410d       41 seconds ago       Running             coredns                   0                   bc90f8e18180f       coredns-6f6b679f8f-2vp4g
+636a228c0c359       27444efca312d       42 seconds ago       Running             local-path-provisioner    0                   b0b244bd9b327       local-path-provisioner-ccc7bf7fc-l5fb8
+ac62318472d25       50415e5d05f05       59 seconds ago       Running             kindnet-cni               0                   39c560471e0f0       kindnet-t4744
+fe3c1119aa50f       aa32fdc5fd8ef       About a minute ago   Running             kube-proxy                0                   f371eebdd6d21       kube-proxy-z8qch
+b9682c697c9fe       2e96e5913fc06       About a minute ago   Running             etcd                      0                   21cc9368f867f       etcd-ops-control-plane
+ecf1e3810dcd6       34127a45d246b       About a minute ago   Running             kube-apiserver            0                   de453caac1e76       kube-apiserver-ops-control-plane
+277159b103cc4       7638c5918bd4c       About a minute ago   Running             kube-controller-manager   0                   70ee8827e5fc8       kube-controller-manager-ops-control-plane
+f529de0855d82       7fca81e5b9fac       About a minute ago   Running             kube-scheduler            0                   b11f416afac32       kube-scheduler-ops-control-plane
+========== KUBELET SERVICES ==========
+ops-control-plane: active
+ops-worker: active
+ops-worker2: active
+========== CERTIFICATE EXPIRATION ==========
+[check-expiration] Reading configuration from the cluster...
+[check-expiration] FYI: You can look at this config file with 'kubectl -n kube-system get cm kubeadm-config -o yaml'
+
+CERTIFICATE                EXPIRES                  RESIDUAL TIME   CERTIFICATE AUTHORITY   EXTERNALLY MANAGED
+admin.conf                 Dec 07, 2027 16:50 UTC   364d            ca                      no      
+apiserver                  Dec 07, 2027 16:50 UTC   364d            ca                      no      
+apiserver-etcd-client      Dec 07, 2027 16:50 UTC   364d            etcd-ca                 no      
+apiserver-kubelet-client   Dec 07, 2027 16:50 UTC   364d            ca                      no      
+controller-manager.conf    Dec 07, 2027 16:50 UTC   364d            ca                      no      
+etcd-healthcheck-client    Dec 07, 2027 16:50 UTC   364d            etcd-ca                 no      
+etcd-peer                  Dec 07, 2027 16:50 UTC   364d            etcd-ca                 no      
+etcd-server                Dec 07, 2027 16:50 UTC   364d            etcd-ca                 no      
+front-proxy-client         Dec 07, 2027 16:50 UTC   364d            front-proxy-ca          no      
+scheduler.conf             Dec 07, 2027 16:50 UTC   364d            ca                      no      
+super-admin.conf           Dec 07, 2027 16:50 UTC   364d            ca                      no      
+
+CERTIFICATE AUTHORITY   EXPIRES                  RESIDUAL TIME   EXTERNALLY MANAGED
+ca                      Dec 04, 2036 16:50 UTC   9y              no      
+etcd-ca                 Dec 04, 2036 16:50 UTC   9y              no      
+front-proxy-ca          Dec 04, 2036 16:50 UTC   9y              no      
+========== API READINESS ==========
+[+]ping ok
+[+]log ok
+[+]etcd ok
+[+]etcd-readiness ok
+[+]informer-sync ok
+[+]poststarthook/start-apiserver-admission-initializer ok
+[+]poststarthook/generic-apiserver-start-informers ok
+[+]poststarthook/priority-and-fairness-config-consumer ok
+[+]poststarthook/priority-and-fairness-filter ok
+[+]poststarthook/storage-object-count-tracker-hook ok
+[+]poststarthook/start-apiextensions-informers ok
+[+]poststarthook/start-apiextensions-controllers ok
+[+]poststarthook/crd-informer-synced ok
+[+]poststarthook/start-system-namespaces-controller ok
+[+]poststarthook/start-cluster-authentication-info-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok
+[+]poststarthook/start-legacy-token-tracking-controller ok
+[+]poststarthook/start-service-ip-repair-controllers ok
+[+]poststarthook/rbac/bootstrap-roles ok
+[+]poststarthook/scheduling/bootstrap-system-priority-classes ok
+[+]poststarthook/priority-and-fairness-config-producer ok
+[+]poststarthook/bootstrap-controller ok
+[+]poststarthook/aggregator-reload-proxy-client-cert ok
+[+]poststarthook/start-kube-aggregator-informers ok
+[+]poststarthook/apiservice-status-local-available-controller ok
+[+]poststarthook/apiservice-status-remote-available-controller ok
+[+]poststarthook/apiservice-registration-controller ok
+[+]poststarthook/apiservice-discovery-controller ok
+[+]poststarthook/kube-apiserver-autoregistration ok
+[+]autoregister-completion ok
+[+]poststarthook/apiservice-openapi-controller ok
+[+]poststarthook/apiservice-openapiv3-controller ok
+[+]shutdown ok
+readyz check passed
+========== STATIC POD PATH ==========
+staticPodPath: /etc/kubernetes/manifests
+PASS: Control-plane inspection completed

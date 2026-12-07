@@ -1,0 +1,26 @@
+========== VERIFY ALL THREE NODES ==========
+node/ops-control-plane condition met
+node/ops-worker condition met
+node/ops-worker2 condition met
+NAME                STATUS   ROLES           AGE   VERSION
+ops-control-plane   Ready    control-plane   38m   v1.31.0
+ops-worker          Ready    <none>          38m   v1.31.0
+ops-worker2         Ready    <none>          38m   v1.31.0
+========== WAIT FOR CACHE RECOVERY ==========
+deployment "cache" successfully rolled out
+========== WAIT FOR POD RECONCILIATION ==========
+NAME                        READY   STATUS    RESTARTS   AGE    IP            NODE          NOMINATED NODE   READINESS GATES
+api-79dcbbdc8f-b4922        1/1     Running   0          17m    10.244.1.38   ops-worker    <none>           <none>
+api-79dcbbdc8f-plq4d        1/1     Running   0          17m    10.244.1.37   ops-worker    <none>           <none>
+api-79dcbbdc8f-z6t4n        1/1     Running   0          17m    10.244.1.39   ops-worker    <none>           <none>
+cache-7554bf7578-ljmxz      1/1     Running   0          2m9s   10.244.2.9    ops-worker2   <none>           <none>
+frontend-5576b47f47-zwklb   1/1     Running   0          17m    10.244.1.34   ops-worker    <none>           <none>
+intruder-58b84dc9d6-db96t   1/1     Running   0          17m    10.244.1.35   ops-worker    <none>           <none>
+ledger-0                    1/1     Running   0          20m    10.244.1.32   ops-worker    <none>           <none>
+ledger-1                    1/1     Running   0          17m    10.244.1.33   ops-worker    <none>           <none>
+probe-744c97cdc6-tj68w      1/1     Running   0          17m    10.244.1.36   ops-worker    <none>           <none>
+========== VERIFY REDIS CONNECTIVITY ==========
++PONG
+========== VERIFY API CONNECTIVITY ==========
+wget: can't connect to remote host (10.96.45.140): Connection refused
+command terminated with exit code 1

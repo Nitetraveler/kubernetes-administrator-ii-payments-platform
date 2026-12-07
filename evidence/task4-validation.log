@@ -1,0 +1,110 @@
+========== INSPECT DEFAULT STORAGE ==========
+NAME                 PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+standard (default)   rancher.io/local-path   Delete          WaitForFirstConsumer   false                  12m
+deployment "local-path-provisioner" successfully rolled out
+========== CREATE RETAIN STORAGE CLASS ==========
+storageclass.storage.k8s.io/retain-local created
+NAME                 PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+retain-local         rancher.io/local-path   Retain          WaitForFirstConsumer   false                  0s
+standard (default)   rancher.io/local-path   Delete          WaitForFirstConsumer   false                  12m
+========== CREATE LEDGER STATEFULSET ==========
+service/ledger created
+statefulset.apps/ledger created
+Waiting for 2 pods to be ready...
+Waiting for 1 pods to be ready...
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 2 new pods have been updated...
+========== VERIFY LEDGER PODS ==========
+NAME       READY   STATUS    RESTARTS   AGE   IP            NODE         NOMINATED NODE   READINESS GATES
+ledger-0   1/1     Running   0          10s   10.244.1.23   ops-worker   <none>           <none>
+ledger-1   1/1     Running   0          5s    10.244.1.25   ops-worker   <none>           <none>
+true
+========== VERIFY PERSISTENT VOLUME CLAIMS ==========
+NAME            STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+data-ledger-0   Bound    pvc-5f0d0548-21b7-46af-9bb5-0b77dfe047c4   200Mi      RWO            retain-local   <unset>                 10s
+data-ledger-1   Bound    pvc-7fb19b9f-437f-48d7-953a-a7c71d92e440   200Mi      RWO            retain-local   <unset>                 5s
+NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                    STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+pvc-5f0d0548-21b7-46af-9bb5-0b77dfe047c4   200Mi      RWO            Retain           Bound    payments/data-ledger-0   retain-local   <unset>                          7s
+pvc-7fb19b9f-437f-48d7-953a-a7c71d92e440   200Mi      RWO            Retain           Bound    payments/data-ledger-1   retain-local   <unset>                          2s
+PASS: data-ledger-0 bound to retained storage
+PASS: data-ledger-1 bound to retained storage
+========== WRITE BUSINESS TRANSACTION ==========
+2026-12-07T17:03:18Z started on ledger-0
+txn-0001 amount=42.00 EUR
+========== DELETE LEDGER POD ==========
+pod "ledger-0" deleted
+========== WAIT FOR LEDGER RECREATION ==========
+pod/ledger-0 condition met
+========== VERIFY TRANSACTION SURVIVED ==========
+2026-12-07T17:03:18Z started on ledger-0
+txn-0001 amount=42.00 EUR
+2026-12-07T17:03:56Z started on ledger-0
+Original pod UID: 231603a4-ebaf-4f1f-b013-d81796775143
+Recreated pod UID: ed29767a-8924-4e46-8341-d5700657d147
+Persistent volume: pvc-5f0d0548-21b7-46af-9bb5-0b77dfe047c4
+Journal start count: 2
+PASS: Business transaction survived pod recreation
+========== CREATE SCRATCH STORAGE ==========
+persistentvolumeclaim/scratch created
+pod/scratch-writer created
+pod/scratch-writer condition met
+========== IDENTIFY SCRATCH VOLUME ==========
+Scratch PV: pvc-b8ef3002-9294-4b99-919b-414be5cc82bc
+Scratch node: ops-worker
+Scratch path: /var/local-path-provisioner/pvc-b8ef3002-9294-4b99-919b-414be5cc82bc_payments_scratch
+========== VERIFY SCRATCH DATA ==========
+important
+========== DELETE SCRATCH POD AND CLAIM ==========
+pod "scratch-writer" deleted
+persistentvolumeclaim "scratch" deleted
+========== VERIFY RELEASED STATE ==========
+persistentvolume/pvc-b8ef3002-9294-4b99-919b-414be5cc82bc condition met
+NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS     CLAIM              STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+pvc-b8ef3002-9294-4b99-919b-414be5cc82bc   100Mi      RWO            Retain           Released   payments/scratch   retain-local   <unset>                          5s
+========== VERIFY RETAINED DATA ==========
+PASS: Scratch data survived PVC deletion
+========== RECLAIM PERSISTENT VOLUME ==========
+persistentvolume/pvc-b8ef3002-9294-4b99-919b-414be5cc82bc patched
+persistentvolume/pvc-b8ef3002-9294-4b99-919b-414be5cc82bc condition met
+NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      CLAIM   STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+pvc-b8ef3002-9294-4b99-919b-414be5cc82bc   100Mi      RWO            Retain           Available           retain-local   <unset>                          5s
+PASS: Released volume reclaimed successfully
+========== DECOMMISSION SCRATCH VOLUME ==========
+persistentvolume "pvc-b8ef3002-9294-4b99-919b-414be5cc82bc" deleted
+========== SAFELY REMOVE SCRATCH DIRECTORY ==========
+PASS: Only scratch storage directory removed
+========== FINAL TASK 4 VALIDATION ==========
+data-ledger-0 Bound
+data-ledger-1 Bound
+true
+true
+2026-12-07T17:03:18Z started on ledger-0
+txn-0001 amount=42.00 EUR
+2026-12-07T17:03:56Z started on ledger-0
+========== FINAL STORAGE INVENTORY ==========
+NAME                 PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+retain-local         rancher.io/local-path   Retain          WaitForFirstConsumer   false                  53s
+standard (default)   rancher.io/local-path   Delete          WaitForFirstConsumer   false                  13m
+NAME            STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+data-ledger-0   Bound    pvc-5f0d0548-21b7-46af-9bb5-0b77dfe047c4   200Mi      RWO            retain-local   <unset>                 52s
+data-ledger-1   Bound    pvc-7fb19b9f-437f-48d7-953a-a7c71d92e440   200Mi      RWO            retain-local   <unset>                 47s
+NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                    STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+pvc-5f0d0548-21b7-46af-9bb5-0b77dfe047c4   200Mi      RWO            Retain           Bound    payments/data-ledger-0   retain-local   <unset>                          49s
+pvc-7fb19b9f-437f-48d7-953a-a7c71d92e440   200Mi      RWO            Retain           Bound    payments/data-ledger-1   retain-local   <unset>                          44s
+NAME                     READY   STATUS    RESTARTS   AGE     IP            NODE          NOMINATED NODE   READINESS GATES
+api-596fdbd79d-5j6nd     1/1     Running   0          3m1s    10.244.1.4    ops-worker    <none>           <none>
+api-596fdbd79d-dwkrf     1/1     Running   0          3m1s    10.244.1.5    ops-worker    <none>           <none>
+api-596fdbd79d-r8lj9     1/1     Running   0          3m1s    10.244.1.6    ops-worker    <none>           <none>
+cache-7554bf7578-nklzb   1/1     Running   0          2m56s   10.244.2.2    ops-worker2   <none>           <none>
+ledger-0                 1/1     Running   0          11s     10.244.1.26   ops-worker    <none>           <none>
+ledger-1                 1/1     Running   0          48s     10.244.1.25   ops-worker    <none>           <none>
+========== VERIFY PROVIDER SERVICE ==========
+active
+==============================================
+ TASK 4: TECHNICAL ACCEPTANCE PASS
+ TWO LEDGER REPLICAS READY
+ TWO PERSISTENT VOLUMES BOUND
+ BUSINESS TRANSACTION PRESERVED
+ RETAIN RECLAIM LIFECYCLE VERIFIED
+ SCRATCH STORAGE SAFELY REMOVED
+==============================================
